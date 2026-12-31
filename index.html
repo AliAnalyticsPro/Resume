@@ -250,9 +250,6 @@ footer a:hover{color:#0f172a}
 .social-btn:hover .arr{transform:translate(3px,-3px)}
 #contact{text-align:center}
 #contact .lead{margin:auto}
-#contact .social-row{justify-content:center;margin-top:38px}
-#contact .social-btn{padding:14px 24px 14px 14px;font-size:16px}
-#contact .social-btn .ic{width:42px;height:42px}
 footer .social-row{margin:0 0 34px}
 footer .social-btn{padding:8px 16px 8px 8px;font-size:14px}
 footer .social-btn .ic{width:30px;height:30px}
@@ -335,6 +332,23 @@ nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #about .wrap{position:relative;z-index:2}
 #about .about-grid{max-width:640px}
 @media(max-width:820px){.about-mirror{width:100%;opacity:.16!important}.about-mirror img{object-position:32% center}}
+
+/* laptop hero fit: socials footer-only already; compact landing */
+@media(min-width:821px){
+ .hero{padding:56px 0 44px}
+ .stats{margin-top:44px}
+}
+@media(min-width:821px) and (max-height:900px){
+ .navin{padding:10px 24px}
+ .hero{padding:30px 0 30px}
+ .hero h1{font-size:clamp(44px,4.6vw,64px);line-height:1.0;margin:16px 0 14px;max-width:760px}
+ .hero .lead{font-size:17px;line-height:1.5;max-width:640px}
+ .hero .btns{margin-top:22px}
+ .hero .stats{margin-top:30px;gap:12px}
+ .hero .stat{padding:16px 20px}
+ .hero .stat b{font-size:32px}
+ .badge{padding:6px 14px}
+}
 </style></head><body>
 <div id="glow"></div>
 <nav><div class="navin"><a class="logo" href="#">ALI<b>.</b></a><div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#story">Story</a><a href="#contact">Contact</a><a class="cta magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">PDF to Excel ↗</a></div></div></nav>
@@ -351,7 +365,7 @@ nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 <h1>ALI ASHFAQ<br><span class="out">BUILDS SYSTEMS</span><br>THAT <span class="grad">RUN THEMSELVES.</span></h1>
 <p class="lead">I turn manual spreadsheet work into automated pipelines and clear dashboards — Google Sheets, BigQuery, Looker Studio, Apps Script, SQL and Python, connected end to end, running day and night without anyone touching them.</p>
 <div class="btns"><a class="btn btn-silver magnetic" href="#projects">See the work ↓</a><a class="btn btn-ghost magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">Try PDF to Excel ↗</a><a class="btn btn-ghost magnetic" href="#" data-resume-download download="Ali-Ashfaq-Resume.pdf">Download Resume ↓</a></div>
-<div class="social-row"><a class="social-btn magnetic" href="https://wa.me/971509136143" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.3-2.8 2C10.5 15.7 8.3 13.5 7.5 8.8 7.2 7.3 8 6.3 9.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span>WhatsApp<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://instagram.com/ali_ishfaq75" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>Instagram<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://www.facebook.com/100001238926439" target="_blank" rel="noopener" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"/></svg></span>Facebook<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://www.linkedin.com/in/ali-ishfaq-mar91" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></svg></span>LinkedIn<span class="arr">↗</span></a><a class="social-btn magnetic" href="mailto:ali.ashfaq.info@gmail.com" target="_blank" rel="noopener" aria-label="Email"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>Email<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://github.com/AliAnalyticsPro" target="_blank" rel="noopener" aria-label="GitHub"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18c-4 1.2-4-2-5.5-2.5M15 21v-3.2c0-.8.3-1.4.8-1.9 2.8-.3 5.7-1.4 5.7-6.1a4.8 4.8 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C8 2.9 7 3.2 7 3.2a4.4 4.4 0 0 0-.1 3.3A4.8 4.8 0 0 0 5.6 9.8c0 4.7 2.9 5.8 5.7 6.1.5.5.8 1.1.8 1.9V21"/></svg></span>GitHub<span class="arr">↗</span></a></div>
+
 <div class="stats">
 <div class="stat"><b><span class="count" data-to="5">5</span>+</b><span>Years in the UAE</span></div>
 <div class="stat"><b><span class="count" data-to="40">40</span>+</b><span>Dashboards built</span></div>
@@ -439,9 +453,9 @@ nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
 <section id="contact"><div class="wrap reveal">
 <p class="eyebrow">Contact</p><h2>Let&rsquo;s <span>connect.</span></h2>
-<p class="lead">Message me on WhatsApp, or find me on Facebook, Instagram, LinkedIn and GitHub. Email works too.</p>
+<p class="lead">Download my resume, or connect with me through the social links in the footer below.</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-silver magnetic" href="#" data-resume-download download="Ali-Ashfaq-Resume.pdf">Download Resume ↓</a></div>
-<div class="social-row"><a class="social-btn magnetic" href="https://wa.me/971509136143" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.3-2.8 2C10.5 15.7 8.3 13.5 7.5 8.8 7.2 7.3 8 6.3 9.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span>WhatsApp<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://instagram.com/ali_ishfaq75" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>Instagram<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://www.facebook.com/100001238926439" target="_blank" rel="noopener" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"/></svg></span>Facebook<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://www.linkedin.com/in/ali-ishfaq-mar91" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></svg></span>LinkedIn<span class="arr">↗</span></a><a class="social-btn magnetic" href="mailto:ali.ashfaq.info@gmail.com" target="_blank" rel="noopener" aria-label="Email"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>Email<span class="arr">↗</span></a><a class="social-btn magnetic" href="https://github.com/AliAnalyticsPro" target="_blank" rel="noopener" aria-label="GitHub"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18c-4 1.2-4-2-5.5-2.5M15 21v-3.2c0-.8.3-1.4.8-1.9 2.8-.3 5.7-1.4 5.7-6.1a4.8 4.8 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C8 2.9 7 3.2 7 3.2a4.4 4.4 0 0 0-.1 3.3A4.8 4.8 0 0 0 5.6 9.8c0 4.7 2.9 5.8 5.7 6.1.5.5.8 1.1.8 1.9V21"/></svg></span>GitHub<span class="arr">↗</span></a></div>
+
 </div></section>
 
 <footer><div class="wrap">
