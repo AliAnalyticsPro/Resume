@@ -783,6 +783,12 @@ html.snapfx .hero.snap-in .wrap,html.snapfx section.snap-in .wrap.reveal{opacity
  .hero h1{font-size:clamp(29px,8.3vw,36px)!important;letter-spacing:-.02em!important;max-width:100%!important}
  .hero .hline{display:block}.hero .hline>span{white-space:normal!important;overflow-wrap:normal;word-break:keep-all}
 }
+
+/*ALIFIX6 mobile: hide nav ALI. logo, headline is the name (Ali 2027-01-01)*/
+@media(max-width:820px){
+ nav .logo{display:none!important}
+ .navin{justify-content:flex-end!important}
+}
 </style></head><body><div id="scroll-progress" aria-hidden="true"></div><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("fx");setTimeout(function(){if(!document.documentElement.classList.contains("fx-ready"))document.documentElement.classList.remove("fx")},2600)}</script>
 <div id="glow"></div>
 <nav><div class="navin"><a class="logo" href="#">ALI<b>.</b></a><div class="links"><span class="nav-pill" aria-hidden="true"></span><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#story">Story</a><a href="#contact">Contact</a><a class="cta magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">Tool ↗</a></div></div></nav>
