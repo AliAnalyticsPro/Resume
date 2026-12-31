@@ -1,1456 +1,288 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Senior Data Analyst · Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          display: ['Syne', 'sans-serif'],
-          mono: ['Space Mono', 'monospace'],
-          body: ['DM Sans', 'sans-serif'],
-        },
-        colors: {
-          neon: '#3B82F6',
-          neonBright: '#2563EB',
-          bg: '#080808',
-          surface: '#0e0e0e',
-          card: '#111111',
-          border: '#1f1f1f',
-          muted: '#444444',
-          dim: '#2a2a2a',
-        }
-      }
-    }
-  }
-</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Ashfaq — Data Automation & Dashboard Systems | UAE</title>
+<meta name="description" content="Ali Ashfaq builds self-running data automation in the UAE: Google Sheets, BigQuery, Looker Studio, Apps Script, SQL and Python pipelines, dashboards and browser tools like PDF to Excel.">
+<meta name="keywords" content="Ali Ashfaq, data automation, BigQuery, Looker Studio, Google Sheets, Apps Script, SQL, Python, dashboards, UAE, PDF to Excel">
+<meta name="author" content="Ali Ashfaq"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alianalyticspro.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ali Ashfaq — Builds Systems That Run Themselves">
+<meta property="og:description" content="Data automation, dashboards and pipelines: Sheets to BigQuery to Looker Studio. Try the free PDF to Excel tool.">
+<meta property="og:url" content="https://alianalyticspro.github.io/"><meta property="og:site_name" content="Ali Ashfaq">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ali Ashfaq — Data & Automation">
+<meta name="twitter:description" content="Self-running reporting systems, dashboards and browser tools.">
+<meta name="theme-color" content="#070b07">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ali Ashfaq","jobTitle":"Data Automation Specialist","description":"Builds self-running data automation, dashboards and reporting pipelines.","address":{"@type":"PostalAddress","addressCountry":"AE"},"url":"https://alianalyticspro.github.io/","sameAs":["https://github.com/AliAnalyticsPro"],"knowsAbout":["SQL","Python","Google Apps Script","BigQuery","Looker Studio","Google Sheets","Microsoft Excel","Data Automation","Dashboards"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --primary: #3B82F6;
-    --primary-bright: #2563EB;
-    --primary-glow: rgba(59,130,246,0.35);
-    --primary-faint: rgba(59,130,246,0.08);
-    --bg: #080808;
-    --surface: #0e0e0e;
-    --card: #111111;
-    --border: #1f1f1f;
-    --text: #e8e8e8;
-    --muted: #666666;
-    --dim: #222222;
-  }
+:root{--bg:#070b07;--panel:#0e150e;--card:#121b12;--ink:#f2f5ec;--mut:#a7b3a0;--lime:#c6f135;--lime2:#8fe388;--green:#65a30d;--line:#263326;--r:24px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--lime);color:#162006}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 24px;position:relative;z-index:2}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(198,241,53,.13),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px;transition:opacity .3s}
+@media(pointer:coarse){#glow{display:none}}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,11,7,.82);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1180px;margin:auto}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em}.logo b{color:var(--lime)}
+.links{display:flex;gap:32px;font-weight:500;align-items:center}.links a{opacity:.85;transition:.2s}.links a:hover{opacity:1;color:var(--lime)}
+.cta{background:var(--lime);color:#162006!important;padding:10px 20px;border-radius:999px;font-weight:700;opacity:1!important;box-shadow:0 0 24px rgba(198,241,53,.35)}
+.cta:hover{box-shadow:0 0 36px rgba(198,241,53,.6)}
+.hero{padding:110px 0 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(720px 420px at 88% 0%,rgba(198,241,53,.20),transparent 65%),
+ radial-gradient(560px 360px at 0% 100%,rgba(101,163,13,.18),transparent 65%),
+ linear-gradient(rgba(198,241,53,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(198,241,53,.045) 1px,transparent 1px);
+ background-size:auto,auto,72px 72px,72px 72px;pointer-events:none;
+ -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.orb1{width:340px;height:340px;background:rgba(198,241,53,.22);right:-80px;top:-60px}
+.orb2{width:260px;height:260px;background:rgba(101,163,13,.28);left:-90px;bottom:-40px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,44px) scale(1.14)}}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(18,27,18,.7);border-radius:999px;padding:8px 18px;font-family:"Space Mono",monospace;font-size:13px;color:var(--mut)}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.eyebrow{font-family:"Space Mono",monospace;color:var(--lime);letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(46px,10.5vw,122px);line-height:.95;letter-spacing:-.025em;margin:24px 0}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--lime)}
+h1 .grad{background:linear-gradient(92deg,var(--lime),var(--lime2),#eaffb0,var(--lime));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(36px,5.5vw,60px);line-height:1.03;letter-spacing:-.02em;margin:12px 0 16px}
+h2 span{color:var(--lime)}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--mut);max-width:700px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.btn{padding:15px 30px;border-radius:999px;font-weight:700;transition:.25s;display:inline-block}
+.btn:hover{transform:translateY(-3px)}
+.btn-lime{background:linear-gradient(135deg,var(--lime),var(--lime2));color:#162006;box-shadow:0 8px 32px rgba(198,241,53,.35)}
+.btn-lime:hover{box-shadow:0 14px 44px rgba(198,241,53,.55)}
+.btn-ghost{border:1px solid var(--line);background:rgba(18,27,18,.5)}.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:72px}
+.stat{background:linear-gradient(160deg,rgba(198,241,53,.07),var(--panel) 55%);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.stat b{font-family:Syne,sans-serif;font-size:44px;color:var(--lime);display:block;line-height:1}
+.stat>span{color:var(--mut);font-size:14px}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;padding:18px 0;position:relative;z-index:2}
+.mtrack{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{font-family:Syne,sans-serif;font-weight:700;font-size:20px;padding:0 22px;white-space:nowrap;color:var(--ink)}
+.mtrack span i{color:var(--lime);font-style:normal;padding-right:44px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:88px 0;position:relative}
+.alt{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.card{background:linear-gradient(165deg,#162216,var(--card) 60%);border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(198,241,53,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+.card:hover:before{transform:translateX(120%)}
+.card:hover{border-color:var(--green);box-shadow:0 22px 48px rgba(0,0,0,.5)}
+.card .num{font-family:"Space Mono",monospace;color:var(--lime);font-size:13px;letter-spacing:.14em}
+.card h3{font-family:Syne,sans-serif;font-size:24px;margin:10px 0 12px}.card p{color:var(--mut)}
+.tag{display:inline-block;font-family:"Space Mono",monospace;font-size:12px;color:var(--lime);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:16px 8px 0 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:36px;font-family:"Space Mono",monospace;font-size:14px}
+.flow span{background:var(--panel);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.2s}
+.flow span:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.flow i{color:var(--lime);font-style:normal}
+.feature{background:linear-gradient(135deg,#1d3013,#101a10 65%);border:1px solid var(--green);border-radius:32px;padding:52px;display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:center;margin-top:44px;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.feature:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(198,241,53,.22),transparent 65%);right:-120px;top:-160px;pointer-events:none}
+.mock{background:rgba(10,16,10,.85);border:1px solid var(--line);border-radius:20px;padding:26px;font-family:"Space Mono",monospace;font-size:14.5px;color:var(--mut);position:relative;z-index:2;box-shadow:inset 0 1px 0 rgba(198,241,53,.15)}
+.mock b{color:var(--lime)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px;margin-top:44px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;transition:.25s}
+.skill:hover{border-color:var(--green);transform:translateY(-3px)}
+.skill .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.skill h3{font-family:Syne,sans-serif;font-size:19px}.skill small{color:var(--mut);font-size:13.5px;display:block;margin-top:3px}
+.skill .lvl{font-family:"Space Mono",monospace;color:var(--lime);font-size:13px}
+.bar{height:7px;background:#1c2a1c;border-radius:99px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--lime));box-shadow:0 0 14px rgba(198,241,53,.55);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.on .bar i{width:var(--w)}
+.story{margin-top:48px;position:relative;padding-left:34px}
+.story:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#223322}.storyline{position:absolute;left:9px;top:8px;width:2px;height:calc(100% - 16px);background:linear-gradient(var(--lime),var(--green));transform-origin:top;box-shadow:0 0 12px rgba(198,241,53,.7)}
+.step{position:relative;padding:0 0 38px}
+.step:last-child{padding-bottom:0}
+.step:before{content:"";position:absolute;left:-34px;top:7px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--lime);box-shadow:0 0 16px rgba(198,241,53,.6)}
+.step h3{font-family:Syne,sans-serif;font-size:23px;margin-bottom:6px}.step h3 span{color:var(--lime)}
+.step p{color:var(--mut);max-width:760px}
+.bigcta{text-align:center;padding:110px 0;position:relative;overflow:hidden}
+.bigcta:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 50% 110%,rgba(198,241,53,.20),transparent 65%);pointer-events:none}
+.bigcta h2{font-size:clamp(42px,7.5vw,84px)}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mut);position:relative;overflow:hidden}
+.footname{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(52px,11vw,132px);line-height:.95;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px #33482f;white-space:nowrap;margin-bottom:36px}
+.footrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a:hover{color:var(--lime)}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:820px){.links a:not(.cta){display:none}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.feature{grid-template-columns:1fr;padding:32px}section{padding:60px 0}.hero{padding:70px 0 48px}.mtrack span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar i{width:var(--w)}}
+</style></head><body>
+<div id="glow"></div>
+<nav><div class="navin"><a class="logo" href="#">ALI<b>.</b></a><div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#story">Story</a><a class="cta magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">PDF to Excel ↗</a></div></div></nav>
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<header class="hero"><div class="orb orb1"></div><div class="orb orb2"></div><div class="wrap">
+<span class="badge"><i></i> Data · Automation · Dashboards — UAE</span>
+<h1>ALI ASHFAQ<br><span class="out">BUILDS SYSTEMS</span><br>THAT <span class="grad">RUN THEMSELVES.</span></h1>
+<p class="lead">I turn manual spreadsheet work into automated pipelines and clear dashboards — Google Sheets, BigQuery, Looker Studio, Apps Script, SQL and Python, connected end to end, running day and night without anyone touching them.</p>
+<div class="btns"><a class="btn btn-lime magnetic" href="#projects">See the work ↓</a><a class="btn btn-ghost magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">Try PDF to Excel ↗</a></div>
+<div class="stats">
+<div class="stat"><b><span class="count" data-to="5">5</span>+</b><span>Years in the UAE</span></div>
+<div class="stat"><b><span class="count" data-to="40">40</span>+</b><span>Dashboards built</span></div>
+<div class="stat"><b>24/7</b><span>Automated pipelines</span></div>
+<div class="stat"><b><span class="count" data-to="0">0</span></b><span>Manual copy-paste</span></div>
+</div></div></header>
 
-  html { scroll-behavior: smooth; }
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-    cursor: none;
-  }
+<section id="about"><div class="wrap reveal">
+<p class="eyebrow">About</p><h2>Turning data chaos<br>into <span>clear decisions.</span></h2>
+<p class="lead">My work sits where spreadsheet engineering, BI storytelling and programmatic pipelines meet. I design LAMBDA-powered Excel frameworks that replace VBA, architect Google Sheets workflows driven by Apps Script, and build scheduled syncs that move clean data into BigQuery for reporting everyone can trust.</p>
+<div class="flow"><span>Google Sheets</span><i>→</i><span>Apps Script / Python</span><i>→</i><span>BigQuery</span><i>→</i><span>Looker Studio</span><i>→</i><span>Decisions</span></div>
+</div></section>
 
-  /* Custom cursor */
-  #cursor-dot {
-    position: fixed; width: 8px; height: 8px; background: var(--primary);
-    border-radius: 50%; pointer-events: none; z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s ease, opacity 0.2s;
-    box-shadow: 0 0 12px var(--primary), 0 0 24px var(--primary-glow);
-  }
-  #cursor-ring {
-    position: fixed; width: 36px; height: 36px;
-    border: 1.5px solid rgba(59,130,246,0.5);
-    border-radius: 50%; pointer-events: none; z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
-  }
-  body:hover #cursor-dot { opacity: 1; }
+<section id="work" class="alt"><div class="wrap reveal">
+<p class="eyebrow">What I build</p><h2>Automation that<br>removes the <span>busywork.</span></h2>
+<div class="grid">
+<div class="card tilt"><p class="num">01</p><h3>Reporting pipelines</h3><p>Scheduled syncs from operational sheets into BigQuery, with validation, deduplication and failure alerts — reports stay fresh every hour without anyone touching them.</p><span class="tag">Python</span><span class="tag">BigQuery</span><span class="tag">GitHub Actions</span></div>
+<div class="card tilt"><p class="num">02</p><h3>Access-controlled dashboards</h3><p>Looker Studio reports with row-level security, so every viewer sees only their own data. Reports open and close on schedule, automatically.</p><span class="tag">Looker Studio</span><span class="tag">Row-Level Security</span></div>
+<div class="card tilt"><p class="num">03</p><h3>Spreadsheet engineering</h3><p>Advanced Excel and Sheets systems — LAMBDA frameworks, dynamic formulas and Apps Script workflows that replace fragile manual processes.</p><span class="tag">Excel LAMBDA</span><span class="tag">Apps Script</span></div>
+<div class="card tilt"><p class="num">04</p><h3>Data cleaning &amp; matching</h3><p>Messy inputs normalised, matched and merged across sources — emails, IDs and records reconciled into one trusted master table.</p><span class="tag">SQL</span><span class="tag">Data quality</span></div>
+<div class="card tilt"><p class="num">05</p><h3>Self-maintaining systems</h3><p>Expiry control, backup-and-recreate routines, health checks and alerts. Systems that watch themselves and speak up only when something needs attention.</p><span class="tag">Monitoring</span><span class="tag">Alerts</span></div>
+<div class="card tilt"><p class="num">06</p><h3>Tools people actually use</h3><p>Small, focused utilities that solve one painful job completely — like the PDF to Excel converter below, running entirely in the browser.</p><span class="tag">JavaScript</span><span class="tag">Browser tools</span></div>
+</div></div></section>
 
-  /* Canvas */
-  #bgCanvas {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 0; pointer-events: none;
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
-
-  /* Glow utilities */
-  .neon-text { color: var(--primary); text-shadow: 0 0 20px var(--primary-glow), 0 0 40px rgba(59,130,246,0.2); }
-  .neon-border { border-color: var(--primary) !important; box-shadow: 0 0 8px var(--primary-glow), inset 0 0 8px var(--primary-faint); }
-  .glow-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
-  }
-  .glow-card:hover {
-    border-color: rgba(59,130,246,0.4);
-    box-shadow: 0 0 30px rgba(59,130,246,0.12), 0 8px 40px rgba(0,0,0,0.5);
-    transform: translateY(-3px);
-  }
-
-  /* Nav */
-  #navbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 16px 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    transition: background 0.3s, backdrop-filter 0.3s;
-  }
-  #navbar.scrolled {
-    background: rgba(8,8,8,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-link {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 0.12em;
-    color: var(--muted); text-transform: uppercase;
-    text-decoration: none; transition: color 0.2s;
-    position: relative;
-  }
-  .nav-link::after {
-    content: ''; position: absolute; bottom: -3px; left: 0;
-    width: 0; height: 1px; background: var(--primary);
-    transition: width 0.3s;
-  }
-  .nav-link:hover { color: var(--primary); }
-  .nav-link:hover::after { width: 100%; }
-
-  /* Section layout */
-  .section {
-    position: relative; z-index: 1;
-    padding: 100px 0;
-  }
-  .container {
-    max-width: 1100px; margin: 0 auto; padding: 0 48px;
-  }
-
-  /* Section label */
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 0.25em;
-    text-transform: uppercase; color: var(--primary);
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 20px;
-  }
-  .section-label::before {
-    content: ''; display: block; width: 32px; height: 1px; background: var(--primary);
-  }
-
-  /* Skill bar */
-  .skill-bar-bg {
-    height: 3px; background: var(--dim);
-    border-radius: 99px; overflow: hidden;
-  }
-  .skill-bar-fill {
-    height: 100%; background: linear-gradient(90deg, var(--primary-bright), var(--primary));
-    border-radius: 99px; width: 0;
-    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 0 8px var(--primary-glow);
-  }
-
-  /* Timeline */
-  .timeline-line {
-    position: absolute; left: 0; top: 0; bottom: 0;
-    width: 1px; background: linear-gradient(to bottom, transparent, var(--primary), transparent);
-  }
-  .timeline-dot {
-    width: 10px; height: 10px;
-    background: var(--primary); border-radius: 50%;
-    box-shadow: 0 0 12px var(--primary), 0 0 24px var(--primary-glow);
-    flex-shrink: 0;
-  }
-
-  /* Project card */
-  .project-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 0.1em;
-    background: var(--primary-faint); color: var(--primary);
-    border: 1px solid rgba(59,130,246,0.2);
-    padding: 3px 10px; border-radius: 3px;
-  }
-
-  /* Admin panel */
-  #admin-panel {
-    display: none; position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.92);
-    z-index: 500; overflow-y: auto;
-    backdrop-filter: blur(8px);
-  }
-  .admin-card {
-    background: #111; border: 1px solid #222;
-    border-radius: 8px; padding: 24px;
-  }
-  .admin-input {
-    width: 100%; background: #0d0d0d;
-    border: 1px solid #2a2a2a; border-radius: 4px;
-    color: #e8e8e8; padding: 10px 14px;
-    font-family: 'DM Sans', sans-serif; font-size: 14px;
-    outline: none; transition: border-color 0.2s;
-  }
-  .admin-input:focus { border-color: var(--primary); }
-  .btn-neon {
-    background: var(--primary); color: #000;
-    font-family: 'Syne', sans-serif; font-weight: 700;
-    font-size: 13px; letter-spacing: 0.05em;
-    padding: 10px 22px; border-radius: 4px;
-    border: none; cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-  }
-  .btn-neon:hover {
-    background: var(--primary-bright);
-    box-shadow: 0 0 20px var(--primary-glow);
-  }
-  .btn-ghost {
-    background: transparent; color: var(--muted);
-    border: 1px solid #2a2a2a;
-    font-family: 'Space Mono', monospace; font-size: 11px;
-    padding: 8px 16px; border-radius: 4px;
-    cursor: pointer; transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
-  .btn-danger {
-    background: transparent; color: #ff4444;
-    border: 1px solid #331111; font-family: 'Space Mono', monospace;
-    font-size: 11px; padding: 6px 14px; border-radius: 4px;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .btn-danger:hover { background: #1a0000; }
-
-  /* Hero gradient text */
-  .gradient-name {
-    background: linear-gradient(135deg, #ffffff 0%, var(--primary) 60%, var(--primary-bright) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Profile image ring */
-  .profile-ring {
-    position: relative; display: inline-block;
-  }
-  .profile-ring::before {
-    content: '';
-    position: absolute; inset: -4px;
-    border-radius: 50%;
-    background: conic-gradient(var(--primary), var(--primary-bright), transparent, var(--primary));
-    animation: spin 6s linear infinite;
-    z-index: -1;
-  }
-  .profile-ring::after {
-    content: '';
-    position: absolute; inset: -1px;
-    border-radius: 50%;
-    background: var(--bg);
-    z-index: -1;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Fade-in on scroll */
-  .reveal {
-    opacity: 0; transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1; transform: translateY(0);
-  }
-
-  /* Status indicator */
-  .status-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #10B981;
-    box-shadow: 0 0 8px #10B981, 0 0 16px rgba(16,185,129,0.4);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.3); }
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    #navbar { padding: 14px 20px; }
-    .container { padding: 0 20px; }
-    .section { padding: 70px 0; }
-  }
-
-  /* Theme Switcher */
-  .theme-switcher {
-    position: fixed; bottom: 24px; right: 24px; z-index: 100;
-    display: flex; gap: 10px; background: rgba(8,8,8,0.8);
-    padding: 10px 14px; border-radius: 40px;
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-  }
-  .theme-btn {
-    width: 32px; height: 32px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.2);
-    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .theme-btn:hover { transform: scale(1.1); box-shadow: 0 0 12px currentColor; }
-</style>
-</head>
-<body>
-
-<!-- Custom Cursor -->
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-
-<!-- Canvas Background -->
-<canvas id="bgCanvas"></canvas>
-
-<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
-<nav id="navbar">
-  <a href="#hero" class="font-display font-bold text-sm tracking-widest" style="color:var(--primary)">
-    &lt;DA/&gt;
-  </a>
-  <div class="hidden md:flex items-center gap-8">
-    <a href="#about" class="nav-link">About</a>
-    <a href="#stack" class="nav-link">Stack</a>
-    <a href="#experience" class="nav-link">Experience</a>
-    <a href="#projects" class="nav-link">Projects</a>
-  </div>
-  <div class="flex items-center gap-4">
-    <button id="admin-login-btn" class="btn-ghost" style="font-size:10px;padding:6px 14px;">
-      ⚙ Admin
-    </button>
-    <a href="mailto:your@email.com" class="btn-neon" style="font-size:12px;padding:8px 18px;">
-      Hire Me
-    </a>
-  </div>
-</nav>
-
-<!-- ═══════════════════════ THEME SWITCHER ═══════════════════════ -->
-<div class="theme-switcher">
-  <div class="theme-btn" style="background: #3B82F6;" onclick="setTheme('blue')" title="Blue"></div>
-  <div class="theme-btn" style="background: #8B5CF6;" onclick="setTheme('purple')" title="Purple"></div>
-  <div class="theme-btn" style="background: #10B981;" onclick="setTheme('green')" title="Green"></div>
-  <div class="theme-btn" style="background: #F59E0B;" onclick="setTheme('amber')" title="Amber"></div>
-  <div class="theme-btn" style="background: #06B6D4;" onclick="setTheme('cyan')" title="Cyan"></div>
+<section id="projects"><div class="wrap reveal">
+<p class="eyebrow">Projects</p><h2>Work that <span>shipped.</span></h2>
+<div class="feature">
+<div style="position:relative;z-index:2"><p class="eyebrow">Live tool — try it now</p>
+<h3 style="font-family:Syne,sans-serif;font-size:clamp(30px,4vw,42px);margin:10px 0 12px">PDF to Excel</h3>
+<p style="color:var(--mut)">Convert PDF tables into clean Excel files in seconds. Two modes — Special and General table — with a built-in check summary so totals can be verified before download. Everything runs in your browser; your file is never uploaded anywhere.</p>
+<div class="btns"><a class="btn btn-lime magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">Open the tool ↗</a></div></div>
+<div class="mock">PDF&nbsp;&nbsp;→&nbsp;&nbsp;<b>extract</b>&nbsp;&nbsp;→&nbsp;&nbsp;Excel<br><br>Records&nbsp;&nbsp;<b>1,372 / 1,372</b><br>Missing&nbsp;&nbsp;<b>0</b><br>Duplicates&nbsp;&nbsp;<b>0</b><br>Check sheet&nbsp;&nbsp;<b>included</b></div>
 </div>
+<div class="grid">
+<div class="card tilt"><p class="num">P.01</p><h3>Automated reporting system</h3><p>End-to-end pipeline: source sheets cleaned and merged, loaded to BigQuery on schedule, served through access-controlled dashboards with open/close windows.</p><span class="tag">Sheets</span><span class="tag">BigQuery</span><span class="tag">Looker</span></div>
+<div class="card tilt"><p class="num">P.02</p><h3>Master data sync</h3><p>Multiple sources reconciled into one deduplicated master table, refreshed every few minutes, feeding every downstream report.</p><span class="tag">Apps Script</span><span class="tag">SQL</span></div>
+<div class="card tilt"><p class="num">P.03</p><h3>System map &amp; handover docs</h3><p>Interactive visual documentation of a full automation stack — every trigger, table, permission and recovery step in one clickable map.</p><span class="tag">Documentation</span><span class="tag">HTML</span></div>
+</div></div></section>
 
-<!-- ═══════════════════════ HERO ═══════════════════════ -->
-<section id="hero" class="section" style="min-height:100vh;display:flex;align-items:center;padding-top:80px;">
-  <div class="container">
-    <div class="flex flex-col md:flex-row items-center gap-16">
-      <!-- Left: Text -->
-      <div class="flex-1 order-2 md:order-1">
-        <div class="section-label reveal">
-          <span>Senior Data Analyst</span>
-        </div>
-        <h1 class="font-display font-extrabold leading-none mb-6 reveal" style="font-size:clamp(3rem,7vw,5.5rem);delay:0.1s">
-          <span class="gradient-name">ALI</span><br/>
-          <span class="gradient-name">ASHFAQ</span>
-        </h1>
-        <p class="font-body text-lg mb-8 reveal" style="color:#999;max-width:480px;line-height:1.8;animation-delay:0.15s">
-          Transforming raw data into strategic narratives. Expert in Excel LAMBDA engineering, Google Sheets automation, Looker Studio, SQL & Python — <span style="color:var(--primary)">5+ years in the UAE.</span>
-        </p>
-        <div class="flex items-center gap-3 mb-8 reveal" style="animation-delay:0.2s">
-          <div class="status-dot"></div>
-          <span class="font-mono text-xs" style="color:#aaa;letter-spacing:0.1em">AVAILABLE FOR OPPORTUNITIES · UAE</span>
-        </div>
-        <div class="flex items-center gap-4 reveal" style="animation-delay:0.25s">
-          <a href="#projects" class="btn-neon">View Work</a>
-          <a href="#experience" class="btn-ghost">Experience</a>
-        </div>
+<section id="skills" class="alt"><div class="wrap reveal" id="skillwrap">
+<p class="eyebrow">Skills</p><h2>Every tool,<br><span>mastered in production.</span></h2>
+<div class="skills">
+<div class="skill"><div class="top"><h3>Google Sheets — Advanced</h3><span class="lvl">Expert</span></div><small>Dynamic formulas, LAMBDA, QUERY, protected systems at scale</small><div class="bar"><i style="--w:96%"></i></div></div>
+<div class="skill"><div class="top"><h3>Microsoft Excel — LAMBDA</h3><span class="lvl">Expert</span></div><small>Frameworks that replace VBA, dynamic arrays, modelling</small><div class="bar"><i style="--w:94%"></i></div></div>
+<div class="skill"><div class="top"><h3>SQL</h3><span class="lvl">Advanced</span></div><small>Joins, window functions, CTEs, deduplication, data quality</small><div class="bar"><i style="--w:90%"></i></div></div>
+<div class="skill"><div class="top"><h3>BigQuery</h3><span class="lvl">Advanced</span></div><small>Warehouse design, scheduled loads, expiry &amp; cost control</small><div class="bar"><i style="--w:88%"></i></div></div>
+<div class="skill"><div class="top"><h3>Looker Studio</h3><span class="lvl">Advanced</span></div><small>Dashboards, row-level security, scheduled open/close access</small><div class="bar"><i style="--w:90%"></i></div></div>
+<div class="skill"><div class="top"><h3>Apps Script</h3><span class="lvl">Advanced</span></div><small>Triggers, APIs, workflow automation across Google Workspace</small><div class="bar"><i style="--w:88%"></i></div></div>
+<div class="skill"><div class="top"><h3>Python</h3><span class="lvl">Advanced</span></div><small>Data pipelines, Sheets/BigQuery syncs, PDF extraction</small><div class="bar"><i style="--w:85%"></i></div></div>
+<div class="skill"><div class="top"><h3>Automation &amp; Pipelines</h3><span class="lvl">Expert</span></div><small>End-to-end systems: ingest → clean → warehouse → report</small><div class="bar"><i style="--w:93%"></i></div></div>
+<div class="skill"><div class="top"><h3>Dashboards &amp; BI</h3><span class="lvl">Advanced</span></div><small>Clear reporting people trust, access control, data storytelling</small><div class="bar"><i style="--w:89%"></i></div></div>
+<div class="skill"><div class="top"><h3>Git &amp; GitHub</h3><span class="lvl">Advanced</span></div><small>Version control, GitHub Actions, scheduled workflows, alerts</small><div class="bar"><i style="--w:84%"></i></div></div>
+<div class="skill"><div class="top"><h3>HTML / CSS / JavaScript</h3><span class="lvl">Advanced</span></div><small>Websites, browser tools, interactive documentation</small><div class="bar"><i style="--w:83%"></i></div></div>
+<div class="skill"><div class="top"><h3>UI Design — Figma</h3><span class="lvl">Advanced</span></div><small>App &amp; website interfaces, design systems, premium layouts</small><div class="bar"><i style="--w:82%"></i></div></div>
+</div></div></section>
 
-        <!-- Quick stats -->
-        <div class="flex gap-8 mt-12 reveal" style="animation-delay:0.3s">
-          <div>
-            <div class="font-display font-bold text-3xl neon-text">5+</div>
-            <div class="font-mono text-xs mt-1" style="color:var(--muted);letter-spacing:0.1em">YRS UAE</div>
-          </div>
-          <div style="width:1px;background:var(--border)"></div>
-          <div>
-            <div class="font-display font-bold text-3xl" style="color:#e8e8e8">40+</div>
-            <div class="font-mono text-xs mt-1" style="color:var(--muted);letter-spacing:0.1em">DASHBOARDS</div>
-          </div>
-          <div style="width:1px;background:var(--border)"></div>
-          <div>
-            <div class="font-display font-bold text-3xl" style="color:#e8e8e8">8</div>
-            <div class="font-mono text-xs mt-1" style="color:var(--muted);letter-spacing:0.1em">INDUSTRIES</div>
-          </div>
-        </div>
-      </div>
+<section id="story"><div class="wrap reveal">
+<p class="eyebrow">The system story</p><h2>From spreadsheet chaos<br>to a <span>self-running system.</span></h2>
+<div class="story"><div class="storyline"></div>
+<div class="step"><h3><span>01 —</span> The problem</h3><p>Reports built by hand, copy-paste errors, data scattered across sheets, and nobody sure which number was true. Every cycle meant hours of manual work and last-minute fixes.</p></div>
+<div class="step"><h3><span>02 —</span> The pipeline</h3><p>Source sheets are cleaned, matched and merged automatically. Python and Apps Script move the data into BigQuery on schedule — validated, deduplicated, with alerts if anything fails.</p></div>
+<div class="step"><h3><span>03 —</span> The dashboards</h3><p>Looker Studio reports serve the data with row-level security, so every viewer sees only their own records. Access opens and closes on a timetable, controlled by the system itself.</p></div>
+<div class="step"><h3><span>04 —</span> The self-care</h3><p>Expiry control, backup-and-recreate routines and health checks keep the warehouse alive inside free limits. The system watches itself — and only speaks when it needs a human.</p></div>
+<div class="step"><h3><span>05 —</span> The result</h3><p>Fresh reports every hour, zero manual copy-paste, and a full visual system map so anyone can understand, hand over and maintain the whole stack.</p></div>
+</div></div></section>
 
-      <!-- Right: Profile Image -->
-      <div class="flex-shrink-0 order-1 md:order-2 reveal" style="animation-delay:0.2s">
-        <div class="profile-ring">
-          <div style="width:220px;height:220px;border-radius:50%;overflow:hidden;background:var(--dim);display:flex;align-items:center;justify-content:center;position:relative;">
-            <img id="profile-img" src="" alt="Profile Photo"
-              style="width:100%;height:100%;object-fit:cover;display:none;"
-              onerror="this.style.display='none';document.getElementById('profile-placeholder').style.display='flex'"/>
-            <div id="profile-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);">
-              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-              <span class="font-mono text-xs">YOUR PHOTO</span>
-            </div>
-          </div>
-        </div>
+<section class="bigcta"><div class="wrap reveal">
+<p class="eyebrow">Start here</p>
+<h2>One click.<br><span>PDF becomes Excel.</span></h2>
+<p class="lead" style="margin:auto">No upload, no sign-up, no waiting. Your file never leaves your browser.</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-lime magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">Open PDF to Excel ↗</a></div>
+</div></section>
 
-        <!-- Floating badge -->
-        <div class="glow-card rounded-lg p-3 mt-4 flex items-center gap-3" style="max-width:220px;margin-left:auto;margin-right:auto;">
-          <div style="width:36px;height:36px;background:var(--primary-faint);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-            </svg>
-          </div>
-          <div>
-            <div class="font-display font-bold text-sm" style="color:#e8e8e8">Data-Driven</div>
-            <div class="font-mono text-xs" style="color:var(--muted)">Strategy · Insight</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
-<section id="about" class="section" style="border-top:1px solid var(--border);">
-  <div class="container">
-    <div class="section-label reveal">About Me</div>
-    <div class="flex flex-col md:flex-row gap-16 items-start">
-      <div class="flex-1 reveal" style="animation-delay:0.05s">
-        <h2 class="font-display font-bold text-4xl mb-6" style="line-height:1.2">
-          Turning data chaos<br/>into <span class="neon-text">clear decisions.</span>
-        </h2>
-        <div id="about-text" class="font-body" style="color:#999;line-height:1.9;font-size:15px;">
-          <p class="mb-4">I'm a Senior Data Analyst with 5+ years of hands-on experience across industries in the UAE. My work sits at the intersection of advanced spreadsheet engineering, BI storytelling, and programmatic data pipelines.</p>
-          <p class="mb-4">I specialize in building <span style="color:var(--primary)">LAMBDA-powered Excel frameworks</span> — complex, scalable formula systems that replace VBA entirely. In Google Sheets, I architect full workflow automations driven by Apps Script.</p>
-          <p>Whether it's designing Looker Studio executive dashboards, writing intricate SQL queries, or building Pandas pipelines in Python — I make data work harder so people can work smarter.</p>
-        </div>
-      </div>
-      <div class="reveal" style="animation-delay:0.1s;flex-shrink:0;min-width:280px;">
-        <div class="glow-card rounded-xl p-6">
-          <div class="font-mono text-xs mb-5" style="color:var(--primary);letter-spacing:0.15em">PROFILE.JSON</div>
-          <div class="space-y-3">
-            <div class="flex gap-3">
-              <span class="font-mono text-xs" style="color:var(--muted);width:80px;flex-shrink:0">role</span>
-              <span class="font-mono text-xs" style="color:#ccc">"Senior Data Analyst"</span>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs" style="color:var(--muted);width:80px;flex-shrink:0">location</span>
-              <span class="font-mono text-xs" style="color:#ccc">"UAE 🇦🇪"</span>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs" style="color:var(--muted);width:80px;flex-shrink:0">experience</span>
-              <span class="font-mono text-xs" style="color:#ccc">"5+ years"</span>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs" style="color:var(--muted);width:80px;flex-shrink:0">status</span>
-              <span class="font-mono text-xs" style="color:#10B981">"active"</span>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs" style="color:var(--muted);width:80px;flex-shrink:0">excel_vba</span>
-              <span class="font-mono text-xs" style="color:var(--primary)">"none — LAMBDA only"</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ STACK ═══════════════════════ -->
-<section id="stack" class="section" style="border-top:1px solid var(--border);">
-  <div class="container">
-    <div class="section-label reveal">Core Analytics Stack</div>
-    <h2 class="font-display font-bold text-4xl mb-14 reveal" style="animation-delay:0.05s">
-      Tools I <span class="neon-text">master.</span>
-    </h2>
-
-    <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Skills rendered by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ EXPERIENCE ═══════════════════════ -->
-<section id="experience" class="section" style="border-top:1px solid var(--border);">
-  <div class="container">
-    <div class="flex items-start justify-between mb-14">
-      <div>
-        <div class="section-label reveal">Experience</div>
-        <h2 class="font-display font-bold text-4xl reveal" style="animation-delay:0.05s">
-          Career <span class="neon-text">timeline.</span>
-        </h2>
-      </div>
-      <button id="add-exp-btn" class="btn-ghost admin-only" style="display:none;margin-top:8px">+ Add Entry</button>
-    </div>
-    <div id="timeline-container" class="relative pl-8" style="border-left:1px solid var(--border);">
-      <!-- Timeline entries rendered by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ PROJECTS ═══════════════════════ -->
-<section id="projects" class="section" style="border-top:1px solid var(--border);">
-  <div class="container">
-    <div class="flex items-start justify-between mb-14">
-      <div>
-        <div class="section-label reveal">Projects</div>
-        <h2 class="font-display font-bold text-4xl reveal" style="animation-delay:0.05s">
-          Work that <span class="neon-text">shipped.</span>
-        </h2>
-      </div>
-      <button id="add-proj-btn" class="btn-ghost admin-only" style="display:none;margin-top:8px">+ Add Project</button>
-    </div>
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Projects rendered by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
-<footer style="border-top:1px solid var(--border);padding:40px 0;position:relative;z-index:1;">
-  <div class="container flex flex-col md:flex-row items-center justify-between gap-4">
-    <div class="font-display font-bold" style="color:var(--primary)">&lt;DA/&gt;</div>
-    <div class="font-mono text-xs" style="color:var(--muted)">Built with data. Designed with intent. © 2025</div>
-    <div class="flex gap-4">
-      <a href="#" class="nav-link">LinkedIn</a>
-      <a href="#" class="nav-link">GitHub</a>
-      <a href="mailto:your@email.com" class="nav-link">Email</a>
-    </div>
-  </div>
-</footer>
-
-<!-- ═══════════════════════ LOGIN MODAL ═══════════════════════ -->
-<div id="login-modal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;">
-  <div class="admin-card" style="width:360px;border-color:#2a2a2a;">
-    <div class="font-mono text-xs mb-6" style="color:var(--primary);letter-spacing:0.15em">ADMIN ACCESS</div>
-    <div class="space-y-4">
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">USERNAME</label>
-        <input id="login-user" type="text" class="admin-input" placeholder="admin"/>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">PASSWORD</label>
-        <input id="login-pass" type="password" class="admin-input" placeholder="••••••••"/>
-      </div>
-      <div id="login-error" class="font-mono text-xs" style="color:#ff4444;display:none;">Invalid credentials.</div>
-    </div>
-    <div class="flex gap-3 mt-6">
-      <button id="login-submit" class="btn-neon" style="flex:1">Enter</button>
-      <button id="login-cancel" class="btn-ghost">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════ ADMIN PANEL ═══════════════════════ -->
-<div id="admin-panel">
-  <div style="max-width:900px;margin:0 auto;padding:48px 24px;">
-    <div class="flex items-center justify-between mb-10">
-      <div>
-        <div class="font-mono text-xs mb-1" style="color:var(--primary);letter-spacing:0.15em">ADMIN PANEL</div>
-        <div class="font-display font-bold text-2xl">Content Manager</div>
-      </div>
-      <div class="flex gap-3">
-        <button id="close-admin" class="btn-ghost">← Back to Portfolio</button>
-        <button id="logout-btn" class="btn-danger" style="border-color:#331111;">Logout</button>
-      </div>
-    </div>
-
-    <!-- Google Sheet URL config -->
-    <div class="admin-card mb-6">
-      <div class="font-mono text-xs mb-4" style="color:var(--primary);letter-spacing:0.15em">DATA SOURCE</div>
-      <div class="flex gap-3 items-end">
-        <div style="flex:1">
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">GOOGLE APPS SCRIPT DEPLOYMENT URL</label>
-          <input id="gs-url-input" type="url" class="admin-input" placeholder="https://script.google.com/macros/s/.../exec"/>
-        </div>
-        <button id="gs-load-btn" class="btn-neon" style="white-space:nowrap">Load Data</button>
-      </div>
-      <div id="gs-status" class="font-mono text-xs mt-3" style="color:var(--muted);display:none;"></div>
-    </div>
-
-    <!-- Profile section -->
-    <div class="admin-card mb-6">
-      <div class="font-mono text-xs mb-4" style="color:var(--primary);letter-spacing:0.15em">PROFILE</div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">FULL NAME</label>
-          <input id="adm-name" type="text" class="admin-input" value="Alex Al-Rashidi"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">ROLE</label>
-          <input id="adm-role" type="text" class="admin-input" value="Senior Data Analyst"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">LOCATION</label>
-          <input id="adm-location" type="text" class="admin-input" value="UAE 🇦🇪"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">PROFILE IMAGE URL</label>
-          <input id="adm-photo" type="url" class="admin-input" placeholder="https://..."/>
-        </div>
-        <div class="md:col-span-2">
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">ABOUT TEXT</label>
-          <textarea id="adm-about" class="admin-input" rows="4"></textarea>
-        </div>
-      </div>
-      <button onclick="saveProfile()" class="btn-neon mt-4">Save Profile</button>
-    </div>
-
-    <!-- Experience CRUD -->
-    <div class="admin-card mb-6">
-      <div class="flex items-center justify-between mb-4">
-        <div class="font-mono text-xs" style="color:var(--primary);letter-spacing:0.15em">EXPERIENCE ENTRIES</div>
-        <button onclick="openExpForm(null)" class="btn-ghost" style="font-size:11px">+ Add</button>
-      </div>
-      <div id="adm-exp-list" class="space-y-3"></div>
-    </div>
-
-    <!-- Projects CRUD -->
-    <div class="admin-card mb-6">
-      <div class="flex items-center justify-between mb-4">
-        <div class="font-mono text-xs" style="color:var(--primary);letter-spacing:0.15em">PROJECTS</div>
-        <button onclick="openProjForm(null)" class="btn-ghost" style="font-size:11px">+ Add</button>
-      </div>
-      <div id="adm-proj-list" class="space-y-3"></div>
-    </div>
-
-    <!-- Sync status -->
-    <div id="sync-status" class="font-mono text-xs text-center mt-4" style="color:var(--muted);"></div>
-  </div>
-</div>
-
-<!-- Experience Form Modal -->
-<div id="exp-form-modal" style="display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
-  <div class="admin-card" style="width:520px;max-height:90vh;overflow-y:auto;">
-    <div class="font-mono text-xs mb-5" style="color:var(--primary);letter-spacing:0.15em" id="exp-form-title">ADD EXPERIENCE</div>
-    <input type="hidden" id="exp-form-id"/>
-    <div class="space-y-4">
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">COMPANY</label>
-          <input id="ef-company" type="text" class="admin-input"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">ROLE</label>
-          <input id="ef-role" type="text" class="admin-input"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">PERIOD (e.g. 2021–2023)</label>
-          <input id="ef-period" type="text" class="admin-input"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">INDUSTRY</label>
-          <input id="ef-industry" type="text" class="admin-input"/>
-        </div>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">DESCRIPTION</label>
-        <textarea id="ef-desc" class="admin-input" rows="3"></textarea>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">KEY ACHIEVEMENTS (comma-separated)</label>
-        <textarea id="ef-achievements" class="admin-input" rows="2"></textarea>
-      </div>
-    </div>
-    <div class="flex gap-3 mt-5">
-      <button onclick="saveExpEntry()" class="btn-neon" style="flex:1">Save Entry</button>
-      <button onclick="closeModal('exp-form-modal')" class="btn-ghost">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- Project Form Modal -->
-<div id="proj-form-modal" style="display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
-  <div class="admin-card" style="width:520px;max-height:90vh;overflow-y:auto;">
-    <div class="font-mono text-xs mb-5" style="color:var(--primary);letter-spacing:0.15em" id="proj-form-title">ADD PROJECT</div>
-    <input type="hidden" id="proj-form-id"/>
-    <div class="space-y-4">
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">PROJECT TITLE</label>
-        <input id="pf-title" type="text" class="admin-input"/>
-      </div>
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">CATEGORY</label>
-          <input id="pf-category" type="text" class="admin-input" placeholder="Excel / Looker / SQL…"/>
-        </div>
-        <div>
-          <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">IMPACT METRIC</label>
-          <input id="pf-impact" type="text" class="admin-input" placeholder="↑30% efficiency"/>
-        </div>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">DESCRIPTION</label>
-        <textarea id="pf-desc" class="admin-input" rows="3"></textarea>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">TAGS (comma-separated)</label>
-        <input id="pf-tags" type="text" class="admin-input" placeholder="LAMBDA, Python, Looker Studio"/>
-      </div>
-      <div>
-        <label class="font-mono text-xs mb-2 block" style="color:var(--muted)">LINK (optional)</label>
-        <input id="pf-link" type="url" class="admin-input"/>
-      </div>
-    </div>
-    <div class="flex gap-3 mt-5">
-      <button onclick="saveProjEntry()" class="btn-neon" style="flex:1">Save Project</button>
-      <button onclick="closeModal('proj-form-modal')" class="btn-ghost">Cancel</button>
-    </div>
-  </div>
-</div>
+<footer><div class="wrap">
+<div class="footname">ALI ASHFAQ</div>
+<div class="footrow">
+<span>© <span id="y"></span> Ali Ashfaq — Built with data. Designed with intent.</span>
+<span><a href="#about">About</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#skills">Skills</a> &nbsp;·&nbsp; <a href="https://github.com/AliAnalyticsPro" target="_blank" rel="noopener">GitHub ↗</a></span>
+</div></div></footer>
 
 <script>
-/* ═══════════════ STATE ═══════════════ */
-let GS_URL = localStorage.getItem('gs_url') || '';
-let isAdmin = false;
-let editingExpId = null;
-let editingProjId = null;
-
-const ADMIN_CREDS = { user: 'admin', pass: 'portfolio2025' };
-
-const defaultData = {
-  profile: {
-    name: 'Alex Al-Rashidi',
-    role: 'Senior Data Analyst',
-    location: 'UAE 🇦🇪',
-    photo: '',
-    about: "I'm a Senior Data Analyst with 5+ years of hands-on experience across industries in the UAE. My work sits at the intersection of advanced spreadsheet engineering, BI storytelling, and programmatic data pipelines.\n\nI specialize in building LAMBDA-powered Excel frameworks — complex, scalable formula systems that replace VBA entirely. In Google Sheets, I architect full workflow automations driven by Apps Script.\n\nWhether it's designing Looker Studio executive dashboards, writing intricate SQL queries, or building Pandas pipelines in Python — I make data work harder so people can work smarter."
-  },
-  skills: [
-    { name: 'Microsoft Excel (LAMBDA / No-VBA)', level: 99, desc: 'Master-level. Complex nested LAMBDA formulas, LET chaining, dynamic arrays, Power Query, XLOOKUP engineering. Zero VBA dependency.' },
-    { name: 'Google Sheets & Apps Script', level: 97, desc: 'Full-stack Sheets engineering. Custom LAMBDA functions, importRange architectures, and end-to-end Apps Script automation pipelines.' },
-    { name: 'Google Looker Studio', level: 91, desc: 'Executive-grade BI dashboards, blended data sources, calculated fields, dynamic filters, and embedded white-label reports.' },
-    { name: 'SQL', level: 88, desc: 'Advanced query writing across PostgreSQL, BigQuery, and MySQL. CTEs, window functions, query optimization, and schema design.' },
-    { name: 'Python (Pandas)', level: 82, desc: 'Data wrangling, EDA pipelines, automated reporting scripts, and integration with APIs and databases.' },
-  ],
-  experience: [
-    {
-      id: 'e1', company: 'Emirates Group', role: 'Senior Data Analyst',
-      period: '2022 – Present', industry: 'Aviation',
-      desc: 'Lead analyst for commercial operations data. Design Excel LAMBDA frameworks and Looker Studio dashboards used by C-suite for strategic planning.',
-      achievements: ['Built LAMBDA-based KPI engine reducing manual reporting by 80%','Automated 15+ monthly reports via Google Apps Script','Delivered Looker Studio board dashboard with 12 dynamic views']
-    },
-    {
-      id: 'e2', company: 'Emaar Properties', role: 'Data Analyst',
-      period: '2020 – 2022', industry: 'Real Estate',
-      desc: 'Owned end-to-end data workflows for sales and leasing analytics across multiple UAE developments.',
-      achievements: ['Designed no-VBA Excel model for 50K+ transaction records','Created Python Pandas pipeline reducing ETL time from 4hrs to 20min','Managed cross-department SQL data warehouse queries']
-    },
-    {
-      id: 'e3', company: 'ADNOC Distribution', role: 'Business Analyst',
-      period: '2019 – 2020', industry: 'Energy',
-      desc: 'Supported retail network analytics and performance reporting for 350+ UAE service stations.',
-      achievements: ['Consolidated 8 data sources into unified Google Sheets dashboard','Implemented Apps Script automation for weekly executive reports','Trained 12 staff members on advanced Google Sheets functions']
-    }
-  ],
-  projects: [
-    {
-      id: 'p1', title: 'LAMBDA KPI Engine',
-      category: 'Excel Engineering', impact: '↑80% time saved',
-      desc: 'A fully VBA-free Excel system using deeply nested LAMBDA, LET, and MAP functions to compute 60+ KPIs dynamically across sliding time windows.',
-      tags: 'LAMBDA, LET, MAP, Dynamic Arrays, Excel',
-      link: ''
-    },
-    {
-      id: 'p2', title: 'Real-Time Sales Dashboard',
-      category: 'Looker Studio', impact: '12 exec users daily',
-      desc: 'Google Looker Studio report blending BigQuery, Google Sheets, and Google Analytics into a single executive-facing real-time sales view.',
-      tags: 'Looker Studio, BigQuery, Google Sheets, Blending',
-      link: ''
-    },
-    {
-      id: 'p3', title: 'Automated Reporting Pipeline',
-      category: 'Apps Script + Python', impact: '4hrs → 20 min',
-      desc: 'End-to-end reporting automation using Python Pandas for ETL and Google Apps Script to auto-populate Sheets and email formatted reports.',
-      tags: 'Python, Pandas, Apps Script, Automation',
-      link: ''
-    },
-    {
-      id: 'p4', title: 'SQL Data Warehouse Design',
-      category: 'SQL / BigQuery', impact: '50K+ records',
-      desc: 'Designed normalized BigQuery schema for retail transactions, wrote optimized CTE-based queries for segment analysis and forecasting.',
-      tags: 'SQL, BigQuery, CTEs, Window Functions',
-      link: ''
-    },
-    {
-      id: 'p5', title: 'Station Network Analytics',
-      category: 'Google Sheets', impact: '350+ stations',
-      desc: 'Unified multi-source Sheets dashboard covering 350 service stations with IMPORTRANGE, custom LAMBDA formulas, and conditional intelligence.',
-      tags: 'Google Sheets, LAMBDA, IMPORTRANGE, Apps Script',
-      link: ''
-    },
-    {
-      id: 'p6', title: 'Customer Segmentation Model',
-      category: 'Python Analytics', impact: '9 segments identified',
-      desc: 'Python-based RFM segmentation model using Pandas groupby, merge, and pivot operations to profile customer cohorts and support targeted campaigns.',
-      tags: 'Python, Pandas, RFM, Data Analysis',
-      link: ''
-    }
-  ]
-};
-
-let portfolioData = JSON.parse(JSON.stringify(defaultData));
-
-/* ═══════════════ CANVAS BACKGROUND ═══════════════ */
-(function initCanvas() {
-  const canvas = document.getElementById('bgCanvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, mouse = { x: -9999, y: -9999 };
-  const NEON = '#3B82F6';
-  const NEON_DIM = 'rgba(59,130,246,';
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-  const NUM_PARTICLES = 90;
-  const particles = [];
-
-  function rand(min, max) { return Math.random() * (max - min) + min; }
-
-  class Particle {
-    constructor() { this.reset(true); }
-    reset(initial) {
-      this.x = initial ? rand(0, W || window.innerWidth) : rand(0, W);
-      this.y = initial ? rand(0, H || window.innerHeight) : rand(0, H);
-      this.vx = rand(-0.3, 0.3);
-      this.vy = rand(-0.3, 0.3);
-      this.radius = rand(1, 3.5);
-      this.alpha = rand(0.2, 0.9);
-      this.fadeDir = Math.random() > 0.5 ? 1 : -1;
-      this.pulse = rand(0, Math.PI * 2);
-      this.pulseSpeed = rand(0.005, 0.025);
-      this.type = Math.random() > 0.7 ? 'hex' : 'dot';
-      this.hexSize = rand(6, 18);
-      this.hexRot = rand(0, Math.PI);
-      this.hexRotSpeed = rand(-0.005, 0.005);
-    }
-    update() {
-      this.pulse += this.pulseSpeed;
-      this.alpha = 0.3 + 0.4 * Math.abs(Math.sin(this.pulse));
-      const dx = mouse.x - this.x, dy = mouse.y - this.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
-        const force = (120 - dist) / 120 * 0.4;
-        this.vx -= (dx / dist) * force;
-        this.vy -= (dy / dist) * force;
-      }
-      this.vx *= 0.99; this.vy *= 0.99;
-      this.vx += rand(-0.01, 0.01);
-      this.vy += rand(-0.01, 0.01);
-      const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-      if (speed > 1.2) { this.vx /= speed; this.vy /= speed; }
-      this.x += this.vx; this.y += this.vy;
-      this.hexRot += this.hexRotSpeed;
-      if (this.x < -20) this.x = W + 20;
-      if (this.x > W + 20) this.x = -20;
-      if (this.y < -20) this.y = H + 20;
-      if (this.y > H + 20) this.y = -20;
-    }
-    draw() {
-      ctx.save();
-      ctx.globalAlpha = this.alpha;
-      if (this.type === 'hex') {
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.hexRot);
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2;
-          ctx[i === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * this.hexSize, Math.sin(a) * this.hexSize);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = NEON_DIM + (this.alpha * 0.6) + ')';
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = NEON_DIM + this.alpha + ')';
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = NEON;
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-  }
-
-  for (let i = 0; i < NUM_PARTICLES; i++) particles.push(new Particle());
-
-  const NUM_STREAMS = 8;
-  const streams = [];
-  class Stream {
-    constructor() { this.reset(); }
-    reset() {
-      this.x = rand(0, W || 1200);
-      this.y = rand(-H || 0, 0);
-      this.len = rand(60, 200);
-      this.speed = rand(0.4, 1.2);
-      this.alpha = rand(0.05, 0.25);
-      this.width = rand(0.5, 1.5);
-    }
-    update() {
-      this.y += this.speed;
-      if (this.y > (H || 800) + this.len) this.reset();
-    }
-    draw() {
-      const grad = ctx.createLinearGradient(this.x, this.y - this.len, this.x, this.y);
-      grad.addColorStop(0, 'transparent');
-      grad.addColorStop(0.5, NEON_DIM + this.alpha + ')');
-      grad.addColorStop(1, 'transparent');
-      ctx.beginPath();
-      ctx.moveTo(this.x, this.y - this.len);
-      ctx.lineTo(this.x, this.y);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = this.width;
-      ctx.stroke();
-    }
-  }
-  for (let i = 0; i < NUM_STREAMS; i++) streams.push(new Stream());
-
-  function drawConnections() {
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 100) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = NEON_DIM + ((1 - d / 100) * 0.12) + ')';
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function drawGrid() {
-    ctx.strokeStyle = 'rgba(59,130,246,0.025)';
-    ctx.lineWidth = 0.5;
-    const step = 80;
-    for (let x = 0; x < W; x += step) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (let y = 0; y < H; y += step) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-  }
-
-  function loop() {
-    ctx.clearRect(0, 0, W, H);
-    drawGrid();
-    streams.forEach(s => { s.update(); s.draw(); });
-    drawConnections();
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(loop);
-  }
-  loop();
+document.documentElement.classList.add('js');document.getElementById('y').textContent=new Date().getFullYear();
+const skills=['SQL','Python','Apps Script','BigQuery','Looker Studio','Google Sheets','Excel LAMBDA','Automation','Dashboards','Data Pipelines','Git & GitHub','HTML / CSS / JS','Figma UI'];
+const half=skills.map(s=>'<span>'+s+' <i>✦</i></span>').join('');
+document.getElementById('mtrack').innerHTML=half+half;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+ const to=+x.target.dataset.to,t0=performance.now();
+ (function tick(t){const p=Math.min((t-t0)/1400,1);x.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+if(matchMedia('(pointer:fine)').matches){
+ const glow=document.getElementById('glow');let gx=-600,gy=-600,tx=gx,ty=gy;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+ (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop)})();
+ document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+   const rx=((e.clientY-r.top)/r.height-.5)*-7,ry=((e.clientX-r.left)/r.width-.5)*7;
+   c.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)'});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+ });
+}
+</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var small=matchMedia('(max-width:820px)').matches, coarse=matchMedia('(pointer:coarse)').matches;
+ // Magnetic micro-interaction (desktop only, works without GSAP too)
+ if(!coarse&&!reduced){document.querySelectorAll('.magnetic').forEach(function(b){
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();
+   b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28-3)+'px)'});
+  b.addEventListener('pointerleave',function(){b.style.transform=''})});}
+ if(reduced||!window.gsap||!window.ScrollTrigger){return;} // fallback: IO reveals already handle visibility
+ gsap.registerPlugin(ScrollTrigger);
+ // Hero entrance timeline
+ gsap.timeline({defaults:{ease:'power3.out'}})
+  .from('nav',{y:-70,opacity:0,duration:.7})
+  .from('.badge',{y:26,opacity:0,duration:.6},'-=.35')
+  .from('h1',{y:64,opacity:0,duration:.95},'-=.35')
+  .from('.hero .lead',{y:36,opacity:0,duration:.75},'-=.55')
+  .from('.hero .btns .btn',{y:26,opacity:0,stagger:.12,duration:.6,clearProps:'transform'},'-=.45')
+  .from('.stat',{y:40,opacity:0,stagger:.1,duration:.7,clearProps:'transform'},'-=.35');
+ // Parallax orbs + hero grid fade on scroll
+ gsap.to('.orb1',{y:160,x:-60,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.orb2',{y:-110,x:50,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ // Marquee velocity reacts to scroll
+ var track=document.getElementById('mtrack');
+ ScrollTrigger.create({onUpdate:function(self){var v=Math.min(Math.abs(self.getVelocity())/900,4);
+  track.style.animationDuration=(30/(1+v))+'s';}});
+ // Section reveals (GSAP enhances; IO class kept as fallback)
+ gsap.utils.toArray('section .wrap, .bigcta .wrap').forEach(function(el){
+  gsap.from(el,{y:56,opacity:0,duration:.9,ease:'power3.out',
+   scrollTrigger:{trigger:el,start:'top 86%'}});});
+ // Cards stagger in
+ gsap.utils.toArray('.grid').forEach(function(g){
+  gsap.from(g.children,{y:64,opacity:0,rotationX:small?0:8,stagger:.12,duration:.85,ease:'power3.out',clearProps:'transform',
+   scrollTrigger:{trigger:g,start:'top 85%'}});});
+ gsap.from('.feature',{y:70,opacity:0,scale:.97,duration:1,ease:'power3.out',clearProps:'transform',
+  scrollTrigger:{trigger:'.feature',start:'top 85%'}});
+ // Skills bars animate on scroll (width from --w)
+ gsap.utils.toArray('.skill').forEach(function(sk,i){
+  var bar=sk.querySelector('.bar i'),w=getComputedStyle(bar).getPropertyValue('--w');
+  gsap.fromTo(bar,{width:0},{width:w,duration:1.25,delay:(i%2)*.12,ease:'power3.out',
+   scrollTrigger:{trigger:sk,start:'top 90%'}});
+  gsap.from(sk,{y:34,opacity:0,duration:.7,ease:'power3.out',clearProps:'transform',
+   scrollTrigger:{trigger:sk,start:'top 92%'}});});
+ // Story line draws + steps stagger
+ gsap.fromTo('.storyline',{scaleY:0},{scaleY:1,ease:'none',
+  scrollTrigger:{trigger:'.story',start:'top 75%',end:'bottom 55%',scrub:1}});
+ gsap.utils.toArray('.step').forEach(function(st){
+  gsap.from(st,{x:-44,opacity:0,duration:.8,ease:'power3.out',
+   scrollTrigger:{trigger:st,start:'top 88%'}});});
+ // Footer name slides in
+ gsap.from('.footname',{x:-90,opacity:0,duration:1.1,ease:'power3.out',
+  scrollTrigger:{trigger:'footer',start:'top 92%'}});
+ // Flow chips pop in sequence
+ gsap.from('.flow span',{y:22,opacity:0,scale:.9,stagger:.09,duration:.55,ease:'back.out(1.8)',clearProps:'transform',
+  scrollTrigger:{trigger:'.flow',start:'top 90%'}});
 })();
-
-/* ═══════════════ THEME SWITCHER ═══════════════ */
-function setTheme(color) {
-  const root = document.documentElement;
-  let primary, primaryBright, r, g, b;
-  
-  switch(color) {
-    case 'blue':
-      primary = '#3B82F6';
-      primaryBright = '#2563EB';
-      r = 59; g = 130; b = 246;
-      break;
-    case 'purple':
-      primary = '#8B5CF6';
-      primaryBright = '#7C3AED';
-      r = 139; g = 92; b = 246;
-      break;
-    case 'green':
-      primary = '#10B981';
-      primaryBright = '#059669';
-      r = 16; g = 185; b = 129;
-      break;
-    case 'amber':
-      primary = '#F59E0B';
-      primaryBright = '#D97706';
-      r = 245; g = 158; b = 11;
-      break;
-    case 'cyan':
-      primary = '#06B6D4';
-      primaryBright = '#0891B2';
-      r = 6; g = 182; b = 212;
-      break;
-    default:
-      primary = '#3B82F6';
-      primaryBright = '#2563EB';
-      r = 59; g = 130; b = 246;
-  }
-  
-  root.style.setProperty('--primary', primary);
-  root.style.setProperty('--primary-bright', primaryBright);
-  root.style.setProperty('--primary-glow', `rgba(${r},${g},${b},0.35)`);
-  root.style.setProperty('--primary-faint', `rgba(${r},${g},${b},0.08)`);
-  
-  // Update tailwind config color
-  tailwind.config.theme.extend.colors.neon = primary;
-  tailwind.config.theme.extend.colors.neonBright = primaryBright;
-  
-  // Update canvas neon
-  const canvasScript = document.querySelector('#bgCanvas').__canvasScript;
-}
-
-/* ═══════════════ CURSOR ═══════════════ */
-(function initCursor() {
-  const dot = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  let rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    dot.style.left = e.clientX + 'px';
-    dot.style.top = e.clientY + 'px';
-    rx += (e.clientX - rx) * 0.12;
-    ry += (e.clientY - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-  });
-  function animRing() {
-    requestAnimationFrame(animRing);
-  }
-  animRing();
-  document.querySelectorAll('a, button, [role=button]').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      ring.style.width = '54px'; ring.style.height = '54px';
-      ring.style.borderColor = 'rgba(59,130,246,0.9)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '36px'; ring.style.height = '36px';
-      ring.style.borderColor = 'rgba(59,130,246,0.5)';
-    });
-  });
-})();
-
-/* ═══════════════ NAVBAR SCROLL ═══════════════ */
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
-});
-
-/* ═══════════════ INTERSECTION OBSERVER (reveal) ═══════════════ */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-
-function observeReveal() {
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-}
-
-/* ═══════════════ SKILL BARS ═══════════════ */
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const fill = e.target.querySelector('.skill-bar-fill');
-      if (fill) {
-        setTimeout(() => { fill.style.width = fill.dataset.level + '%'; }, 200);
-      }
-      skillObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.3 });
-
-/* ═══════════════ RENDER FUNCTIONS ═══════════════ */
-function renderSkills() {
-  const grid = document.getElementById('skills-grid');
-  grid.innerHTML = '';
-  const icons = ['⟨ ƒ⟩', '▦', '◈', '⟨SQL⟩', '🐍'];
-  portfolioData.skills.forEach((s, i) => {
-    const div = document.createElement('div');
-    div.className = 'glow-card rounded-xl p-6 reveal';
-    div.style.animationDelay = (i * 0.07) + 's';
-    div.innerHTML = `
-      <div class="flex items-start justify-between mb-3">
-        <div>
-          <div class="font-display font-bold text-base mb-1" style="color:#e8e8e8">${s.name}</div>
-          <div class="font-mono text-xs" style="color:var(--muted)">${s.desc}</div>
-        </div>
-        <div class="font-mono text-xs ml-4 flex-shrink-0" style="color:var(--primary)">${s.level}%</div>
-      </div>
-      <div class="skill-bar-bg mt-4">
-        <div class="skill-bar-fill" data-level="${s.level}" style="width:0%"></div>
-      </div>
-    `;
-    grid.appendChild(div);
-    skillObserver.observe(div);
-  });
-  observeReveal();
-}
-
-function renderTimeline() {
-  const container = document.getElementById('timeline-container');
-  container.innerHTML = '';
-  portfolioData.experience.forEach((exp, i) => {
-    const div = document.createElement('div');
-    div.className = 'relative pl-8 pb-12 reveal';
-    div.style.animationDelay = (i * 0.08) + 's';
-    const achievementHtml = exp.achievements.map(a =>
-      `<li class="flex items-start gap-2" style="font-size:13px;color:#888">
-        <span style="color:var(--primary);margin-top:4px;flex-shrink:0">▸</span>
-        <span>${a}</span>
-      </li>`
-    ).join('');
-    div.innerHTML = `
-      <div style="position:absolute;left:-5px;top:4px" class="timeline-dot"></div>
-      <div class="glow-card rounded-xl p-6">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
-          <div>
-            <div class="font-display font-bold text-lg" style="color:#e8e8e8">${exp.role}</div>
-            <div class="font-mono text-sm" style="color:var(--primary)">${exp.company}</div>
-          </div>
-          <div class="flex items-center gap-3 flex-shrink-0">
-            <span class="project-tag">${exp.industry}</span>
-            <span class="font-mono text-xs" style="color:var(--muted)">${exp.period}</span>
-          </div>
-        </div>
-        <p class="font-body mb-4" style="color:#888;font-size:14px;line-height:1.7">${exp.desc}</p>
-        <ul class="space-y-1">${achievementHtml}</ul>
-        ${isAdmin ? `<div class="flex gap-2 mt-4">
-          <button onclick="openExpForm('${exp.id}')" class="btn-ghost" style="font-size:10px;padding:5px 12px">Edit</button>
-          <button onclick="deleteExp('${exp.id}')" class="btn-danger" style="font-size:10px;padding:5px 12px">Delete</button>
-        </div>` : ''}
-      </div>
-    `;
-    container.appendChild(div);
-  });
-  observeReveal();
-}
-
-function renderProjects() {
-  const grid = document.getElementById('projects-grid');
-  grid.innerHTML = '';
-  portfolioData.projects.forEach((p, i) => {
-    const div = document.createElement('div');
-    div.className = 'glow-card rounded-xl p-6 flex flex-col reveal';
-    div.style.animationDelay = (i * 0.06) + 's';
-    const tags = (p.tags || '').split(',').map(t => `<span class="project-tag">${t.trim()}</span>`).join('');
-    div.innerHTML = `
-      <div class="flex items-start justify-between mb-3">
-        <span class="project-tag" style="background:rgba(59,130,246,0.15);color:var(--primary)">${p.category}</span>
-        <span class="font-mono text-xs font-bold" style="color:var(--primary)">${p.impact}</span>
-      </div>
-      <div class="font-display font-bold text-lg mb-2" style="color:#e8e8e8;line-height:1.3">${p.title}</div>
-      <p class="font-body flex-1" style="color:#888;font-size:13px;line-height:1.7;margin-bottom:16px">${p.desc}</p>
-      <div class="flex flex-wrap gap-2 mb-4">${tags}</div>
-      <div class="flex items-center justify-between mt-auto">
-        ${p.link ? `<a href="${p.link}" target="_blank" class="font-mono text-xs" style="color:var(--primary)">View →</a>` : '<span></span>'}
-        ${isAdmin ? `<div class="flex gap-2">
-          <button onclick="openProjForm('${p.id}')" class="btn-ghost" style="font-size:10px;padding:5px 10px">Edit</button>
-          <button onclick="deleteProj('${p.id}')" class="btn-danger" style="font-size:10px;padding:5px 10px">Del</button>
-        </div>` : ''}
-      </div>
-    `;
-    grid.appendChild(div);
-  });
-  observeReveal();
-}
-
-function renderAll() {
-  renderSkills();
-  renderTimeline();
-  renderProjects();
-  if (portfolioData.profile.photo) {
-    const img = document.getElementById('profile-img');
-    img.src = portfolioData.profile.photo;
-    img.style.display = 'block';
-    document.getElementById('profile-placeholder').style.display = 'none';
-  }
-}
-
-/* ═══════════════ ADMIN CRUD HELPERS ═══════════════ */
-function genId() { return Math.random().toString(36).substr(2, 8); }
-
-function openExpForm(id) {
-  editingExpId = id;
-  document.getElementById('exp-form-title').textContent = id ? 'EDIT EXPERIENCE' : 'ADD EXPERIENCE';
-  document.getElementById('exp-form-id').value = id || '';
-  const exp = id ? portfolioData.experience.find(e => e.id === id) : null;
-  document.getElementById('ef-company').value = exp?.company || '';
-  document.getElementById('ef-role').value = exp?.role || '';
-  document.getElementById('ef-period').value = exp?.period || '';
-  document.getElementById('ef-industry').value = exp?.industry || '';
-  document.getElementById('ef-desc').value = exp?.desc || '';
-  document.getElementById('ef-achievements').value = exp?.achievements?.join(', ') || '';
-  showModal('exp-form-modal');
-}
-
-function saveExpEntry() {
-  const id = document.getElementById('exp-form-id').value || genId();
-  const entry = {
-    id,
-    company: document.getElementById('ef-company').value,
-    role: document.getElementById('ef-role').value,
-    period: document.getElementById('ef-period').value,
-    industry: document.getElementById('ef-industry').value,
-    desc: document.getElementById('ef-desc').value,
-    achievements: document.getElementById('ef-achievements').value.split(',').map(a => a.trim()).filter(Boolean)
-  };
-  const idx = portfolioData.experience.findIndex(e => e.id === id);
-  if (idx >= 0) portfolioData.experience[idx] = entry;
-  else portfolioData.experience.unshift(entry);
-  closeModal('exp-form-modal');
-  renderTimeline();
-  renderAdminLists();
-  syncToSheet();
-}
-
-function deleteExp(id) {
-  if (!confirm('Delete this experience entry?')) return;
-  portfolioData.experience = portfolioData.experience.filter(e => e.id !== id);
-  renderTimeline();
-  renderAdminLists();
-  syncToSheet();
-}
-
-function openProjForm(id) {
-  editingProjId = id;
-  document.getElementById('proj-form-title').textContent = id ? 'EDIT PROJECT' : 'ADD PROJECT';
-  document.getElementById('proj-form-id').value = id || '';
-  const p = id ? portfolioData.projects.find(pr => pr.id === id) : null;
-  document.getElementById('pf-title').value = p?.title || '';
-  document.getElementById('pf-category').value = p?.category || '';
-  document.getElementById('pf-impact').value = p?.impact || '';
-  document.getElementById('pf-desc').value = p?.desc || '';
-  document.getElementById('pf-tags').value = p?.tags || '';
-  document.getElementById('pf-link').value = p?.link || '';
-  showModal('proj-form-modal');
-}
-
-function saveProjEntry() {
-  const id = document.getElementById('proj-form-id').value || genId();
-  const entry = {
-    id,
-    title: document.getElementById('pf-title').value,
-    category: document.getElementById('pf-category').value,
-    impact: document.getElementById('pf-impact').value,
-    desc: document.getElementById('pf-desc').value,
-    tags: document.getElementById('pf-tags').value,
-    link: document.getElementById('pf-link').value
-  };
-  const idx = portfolioData.projects.findIndex(p => p.id === id);
-  if (idx >= 0) portfolioData.projects[idx] = entry;
-  else portfolioData.projects.unshift(entry);
-  closeModal('proj-form-modal');
-  renderProjects();
-  renderAdminLists();
-  syncToSheet();
-}
-
-function deleteProj(id) {
-  if (!confirm('Delete this project?')) return;
-  portfolioData.projects = portfolioData.projects.filter(p => p.id !== id);
-  renderProjects();
-  renderAdminLists();
-  syncToSheet();
-}
-
-function saveProfile() {
-  portfolioData.profile.name = document.getElementById('adm-name').value;
-  portfolioData.profile.role = document.getElementById('adm-role').value;
-  portfolioData.profile.location = document.getElementById('adm-location').value;
-  portfolioData.profile.photo = document.getElementById('adm-photo').value;
-  portfolioData.profile.about = document.getElementById('adm-about').value;
-  const photo = portfolioData.profile.photo;
-  if (photo) {
-    const img = document.getElementById('profile-img');
-    img.src = photo; img.style.display = 'block';
-    document.getElementById('profile-placeholder').style.display = 'none';
-  }
-  document.getElementById('about-text').innerHTML = portfolioData.profile.about.split('\n').map(p => `<p class="mb-4">${p}</p>`).join('');
-  syncToSheet();
-  showSyncMsg('Profile saved ✓');
-}
-
-function renderAdminLists() {
-  const expList = document.getElementById('adm-exp-list');
-  expList.innerHTML = '';
-  portfolioData.experience.forEach(e => {
-    const div = document.createElement('div');
-    div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:6px';
-    div.innerHTML = `
-      <div>
-        <div style="font-family:Syne,sans-serif;font-weight:600;font-size:13px;color:#ccc">${e.role} @ ${e.company}</div>
-        <div style="font-family:Space Mono,monospace;font-size:10px;color:#555;margin-top:2px">${e.period} · ${e.industry}</div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button onclick="openExpForm('${e.id}')" class="btn-ghost" style="font-size:10px;padding:5px 10px">Edit</button>
-        <button onclick="deleteExp('${e.id}')" class="btn-danger" style="font-size:10px;padding:5px 10px">Delete</button>
-      </div>
-    `;
-    expList.appendChild(div);
-  });
-
-  const projList = document.getElementById('adm-proj-list');
-  projList.innerHTML = '';
-  portfolioData.projects.forEach(p => {
-    const div = document.createElement('div');
-    div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:6px';
-    div.innerHTML = `
-      <div>
-        <div style="font-family:Syne,sans-serif;font-weight:600;font-size:13px;color:#ccc">${p.title}</div>
-        <div style="font-family:Space Mono,monospace;font-size:10px;color:#555;margin-top:2px">${p.category} · ${p.impact}</div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button onclick="openProjForm('${p.id}')" class="btn-ghost" style="font-size:10px;padding:5px 10px">Edit</button>
-        <button onclick="deleteProj('${p.id}')" class="btn-danger" style="font-size:10px;padding:5px 10px">Delete</button>
-      </div>
-    `;
-    projList.appendChild(div);
-  });
-
-  document.getElementById('adm-name').value = portfolioData.profile.name || '';
-  document.getElementById('adm-role').value = portfolioData.profile.role || '';
-  document.getElementById('adm-location').value = portfolioData.profile.location || '';
-  document.getElementById('adm-photo').value = portfolioData.profile.photo || '';
-  document.getElementById('adm-about').value = portfolioData.profile.about || '';
-}
-
-/* ═══════════════ MODAL UTILS ═══════════════ */
-function showModal(id) {
-  const el = document.getElementById(id);
-  el.style.display = 'flex';
-  requestAnimationFrame(() => { el.style.opacity = '1'; });
-}
-function closeModal(id) {
-  const el = document.getElementById(id);
-  el.style.display = 'none';
-}
-
-/* ═══════════════ LOGIN ═══════════════ */
-document.getElementById('admin-login-btn').addEventListener('click', () => {
-  document.getElementById('login-error').style.display = 'none';
-  showModal('login-modal');
-});
-document.getElementById('login-cancel').addEventListener('click', () => closeModal('login-modal'));
-document.getElementById('login-submit').addEventListener('click', doLogin);
-document.getElementById('login-user').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-
-function doLogin() {
-  const u = document.getElementById('login-user').value;
-  const p = document.getElementById('login-pass').value;
-  if (u === ADMIN_CREDS.user && p === ADMIN_CREDS.pass) {
-    isAdmin = true;
-    closeModal('login-modal');
-    openAdminPanel();
-  } else {
-    document.getElementById('login-error').style.display = 'block';
-  }
-}
-
-function openAdminPanel() {
-  const panel = document.getElementById('admin-panel');
-  panel.style.display = 'block';
-  renderAdminLists();
-  if (GS_URL) document.getElementById('gs-url-input').value = GS_URL;
-}
-
-document.getElementById('close-admin').addEventListener('click', () => {
-  document.getElementById('admin-panel').style.display = 'none';
-  renderAll();
-});
-document.getElementById('logout-btn').addEventListener('click', () => {
-  isAdmin = false;
-  document.getElementById('admin-panel').style.display = 'none';
-  renderTimeline(); renderProjects();
-});
-
-/* ═══════════════ GOOGLE SHEETS INTEGRATION ═══════════════ */
-document.getElementById('gs-load-btn').addEventListener('click', loadFromSheet);
-
-async function loadFromSheet() {
-  const url = document.getElementById('gs-url-input').value.trim();
-  if (!url) { alert('Please enter the Apps Script deployment URL.'); return; }
-  GS_URL = url;
-  localStorage.setItem('gs_url', url);
-  const statusEl = document.getElementById('gs-status');
-  statusEl.style.display = 'block';
-  statusEl.style.color = '#999';
-  statusEl.textContent = '⟳ Fetching from Google Sheet...';
-  try {
-    const res = await fetch(url + '?action=get', { method: 'GET' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-    if (data.profile) portfolioData.profile = { ...portfolioData.profile, ...data.profile };
-    if (data.experience && data.experience.length) portfolioData.experience = data.experience;
-    if (data.projects && data.projects.length) portfolioData.projects = data.projects;
-    statusEl.style.color = '#10B981';
-    statusEl.textContent = '✓ Data loaded from Google Sheet.';
-    renderAdminLists();
-    renderAll();
-  } catch (err) {
-    statusEl.style.color = '#ff4444';
-    statusEl.textContent = '✗ Error: ' + err.message + '. Check URL and CORS settings.';
-  }
-}
-
-async function syncToSheet() {
-  if (!GS_URL) return;
-  const statusEl = document.getElementById('sync-status');
-  if (statusEl) {
-    statusEl.style.color = '#999';
-    statusEl.textContent = '⟳ Syncing to Google Sheet...';
-  }
-  try {
-    const payload = {
-      action: 'set',
-      profile: portfolioData.profile,
-      experience: portfolioData.experience,
-      projects: portfolioData.projects
-    };
-    const res = await fetch(GS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-    showSyncMsg('✓ Synced to Google Sheet');
-  } catch (err) {
-    showSyncMsg('✗ Sync failed: ' + err.message, true);
-  }
-}
-
-function showSyncMsg(msg, isError = false) {
-  const el = document.getElementById('sync-status');
-  if (!el) return;
-  el.textContent = msg;
-  el.style.color = isError ? '#ff4444' : '#10B981';
-  el.style.display = 'block';
-  setTimeout(() => { el.style.color = '#555'; el.textContent = ''; }, 4000);
-}
-
-/* ═══════════════ INIT ═══════════════ */
-window.addEventListener('DOMContentLoaded', () => {
-  renderAll();
-  observeReveal();
-  if (GS_URL) {
-    document.getElementById('gs-url-input').value = GS_URL;
-    fetch(GS_URL + '?action=get').then(r => r.json()).then(data => {
-      if (data.profile) portfolioData.profile = { ...portfolioData.profile, ...data.profile };
-      if (data.experience?.length) portfolioData.experience = data.experience;
-      if (data.projects?.length) portfolioData.projects = data.projects;
-      renderAll();
-    }).catch(() => {});
-  }
-});
-</script>
-</body>
-</html>
+</script></body></html>

@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PDF to Excel</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --ink:#211a13;
+    --ink-soft:#5c5347;
+    --line:#ddd2bf;
+    --line-strong:#b9a888;
+    --red:#b3261e;
+    --red-dark:#8f1d17;
+    --ok-bg:#eef3e6;
+    --ok-ink:#33451f;
+    --warn-bg:#fdf0e3;
+    --warn-ink:#6b3a12;
+    --err-bg:#fbe9e7;
+    --err-ink:#7a1a14;
+    --shadow:0 10px 30px rgba(60,45,20,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#171310;
+      --card:#221c17;
+      --ink:#f0e7d8;
+      --ink-soft:#b8ab97;
+      --line:#3d342a;
+      --line-strong:#6b5c47;
+      --red:#e0655c;
+      --red-dark:#e0655c;
+      --ok-bg:#26301d;
+      --ok-ink:#cfe0b4;
+      --warn-bg:#3a2a16;
+      --warn-ink:#f0cd9a;
+      --err-bg:#3d1f1c;
+      --err-ink:#f3b8b1;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(30px,7vw,44px);
+    line-height:1.12;
+    font-weight:700;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  h1 .arrow{color:var(--red);font-weight:400}
+  .lede{font-size:17px;color:var(--ink-soft);margin:0 0 6px;max-width:34em}
+  .rule{height:3px;background:var(--ink);margin:22px 0 0}
+  .rule-thin{height:1px;background:var(--line-strong);margin:3px 0 26px}
+  .steps{
+    display:flex;gap:0;flex-wrap:wrap;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:0 0 26px;padding:0;list-style:none;
+  }
+  .steps li{
+    flex:1 1 150px;padding:12px 14px 12px 0;
+    font-size:14px;color:var(--ink-soft);
+  }
+  .steps li+li{padding-left:14px;border-left:1px solid var(--line)}
+  .steps b{
+    display:block;font-family:Georgia,serif;font-size:20px;color:var(--ink);
+    line-height:1.1;margin-bottom:2px;
+  }
+  .steps b span{color:var(--red)}
+  .mode-label{font-size:14px;font-weight:650;margin:0 0 8px}
+  .mode-switch{
+    display:flex;gap:6px;padding:5px;margin:0 0 8px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+  }
+  .mode-switch button{
+    flex:1;appearance:none;border:0;cursor:pointer;background:transparent;
+    color:var(--ink-soft);font-family:inherit;font-size:15.5px;font-weight:650;
+    min-height:48px;padding:10px 8px;border-radius:999px;
+  }
+  .mode-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .mode-switch button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .mode-hint{font-size:14px;color:var(--ink-soft);margin:0 2px 22px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:22px;
+  }
+  .drop{
+    border:1.5px dashed var(--line-strong);
+    border-radius:12px;
+    padding:30px 18px;
+    text-align:center;
+    transition:border-color .15s,background .15s;
+  }
+  .drop.drag{border-color:var(--red);background:var(--warn-bg)}
+  .drop .big{font-family:Georgia,serif;font-size:21px;margin:0 0 6px}
+  .drop .small{color:var(--ink-soft);font-size:14px;margin:0 0 18px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;
+    min-height:52px;padding:13px 26px;
+    border-radius:999px;
+    font-size:16px;font-weight:650;
+    font-family:inherit;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    text-decoration:none;
+  }
+  .btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:disabled{opacity:.38;cursor:not-allowed}
+  .btn-red{background:var(--red);color:#fff;width:100%}
+  @media (prefers-color-scheme: dark){.btn-red{color:#1d100e}}
+  .btn-red:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong);min-height:48px}
+  .privacy{
+    display:flex;gap:9px;align-items:flex-start;
+    font-size:14px;color:var(--ink-soft);margin:16px 2px 0;
+  }
+  .privacy svg{flex:0 0 auto;margin-top:2px}
+  .fileline{
+    display:none;align-items:center;gap:12px;
+    border-top:1px solid var(--line);margin-top:20px;padding-top:18px;
+  }
+  .fileline.show{display:flex}
+  .fileline .fname{font-weight:650;word-break:break-all}
+  .fileline .fsize{color:var(--ink-soft);font-size:13px;white-space:nowrap}
+  .fileline .grow{flex:1;min-width:0}
+  .process-row{margin-top:18px;display:none}
+  .process-row.show{display:block}
+  .process-row .btn{width:100%}
+  .progress-wrap{display:none;margin-top:20px}
+  .progress-wrap.show{display:block}
+  .progress-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .progress-bar{height:100%;width:0%;background:var(--red);border-radius:99px;transition:width .25s}
+  .progress-text{font-size:14px;color:var(--ink-soft);margin:9px 0 0;text-align:center}
+  .alert{
+    display:none;border-radius:12px;padding:15px 17px;margin-top:20px;
+    font-size:15px;
+  }
+  .alert.show{display:block}
+  .alert-error{background:var(--err-bg);color:var(--err-ink)}
+  .alert-ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .alert-warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .alert b{display:block;margin-bottom:2px}
+  section.result{display:none;margin-top:30px}
+  section.result.show{display:block}
+  h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:26px;margin:0 0 4px;line-height:1.2;
+  }
+  .result-sub{color:var(--ink-soft);margin:0 0 18px;font-size:15px;word-break:break-all}
+  .check{border-top:2px solid var(--ink)}
+  .check .row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:18px;
+    padding:10px 2px;border-bottom:1px solid var(--line);
+  }
+  .check .k{color:var(--ink-soft);font-size:15px}
+  .check .v{
+    font-family:Georgia,serif;font-size:20px;font-weight:700;
+    font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;
+  }
+  .check .row.total .v{font-size:24px}
+  .download-row{margin-top:22px}
+  .again-row{margin-top:12px;text-align:center}
+  h3{
+    font-family:Georgia,serif;font-size:19px;margin:30px 0 4px;
+  }
+  .preview-note{color:var(--ink-soft);font-size:14px;margin:0 0 10px}
+  .preview{border-top:1px solid var(--line)}
+  .preview .rec{padding:11px 2px;border-bottom:1px solid var(--line)}
+  .preview .rec-top{display:flex;gap:10px;align-items:baseline}
+  .preview .idx{
+    font-family:Georgia,serif;font-weight:700;color:var(--red);
+    min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .preview .nm{font-weight:650;word-break:break-word}
+  .preview .rec-sub{
+    margin-left:calc(2.2em + 10px);color:var(--ink-soft);font-size:13.5px;
+    font-variant-numeric:tabular-nums;word-break:break-word;
+  }
+  .pill{
+    display:inline-block;padding:0 8px;border-radius:99px;font-size:12px;
+    font-weight:700;vertical-align:1px;
+  }
+  .pill-yes{background:var(--ok-bg);color:var(--ok-ink)}
+  .pill-no{background:var(--err-bg);color:var(--err-ink)}
+  .sheets-note{color:var(--ink-soft);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:520px){
+    main{padding:22px 14px 48px}
+    .card{padding:16px}
+    .steps li{flex:1 1 100%;padding:10px 0}
+    .steps li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+    .steps b{display:inline;font-size:16px;margin-right:8px}
+  }
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:16px 20px 0;font:600 14px system-ui;color:#3f6212;text-decoration:none">← Back to portfolio</a>
+<main>
+  <h1>PDF <span class="arrow">to</span> Excel</h1>
+  <p class="lede" id="lede">Upload a Special PDF and download an Excel file with Index, Name, Code, Paid, Contract and Status for every employee.</p>
+  <div class="rule"></div><div class="rule-thin"></div>
+
+  <p class="mode-label" id="modeLabel">What kind of PDF is it?</p>
+  <div class="mode-switch" role="group" aria-labelledby="modeLabel">
+    <button type="button" id="modeSalary" aria-pressed="true">Special</button>
+    <button type="button" id="modeGeneral" aria-pressed="false">General table</button>
+  </div>
+  <p class="mode-hint" id="modeHint">For Special PDFs.</p>
+
+  <ol class="steps">
+    <li><b><span>1.</span> Choose PDF</b><span id="step1Text">Pick the Special file.</span></li>
+    <li><b><span>2.</span> Process</b><span id="step2Text">The tool reads every employee record.</span></li>
+    <li><b><span>3.</span> Download Excel</b><span id="step3Text">Check the totals, then save the file.</span></li>
+  </ol>
+
+  <div class="card">
+    <div class="drop" id="dropZone">
+      <p class="big">Drop the PDF here</p>
+      <p class="small">or choose it from your phone or computer</p>
+      <label class="btn btn-primary" for="fileInput">Choose PDF file</label>
+      <input class="visually-hidden" type="file" id="fileInput" accept="application/pdf,.pdf" />
+    </div>
+
+    <p class="privacy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Your PDF is processed on this device only. It is not uploaded to any server, so salary data stays with you.</span>
+    </p>
+
+    <div class="fileline" id="fileLine">
+      <div class="grow">
+        <div class="fname" id="fileName"></div>
+        <div class="fsize" id="fileSize"></div>
+      </div>
+    </div>
+
+    <div class="process-row" id="processRow">
+      <button class="btn btn-red" id="processBtn" type="button">Process PDF</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap" aria-live="polite">
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="progress-text" id="progressText">Reading PDF&hellip;</p>
+    </div>
+
+    <div class="alert alert-error" id="errorBox" role="alert"></div>
+  </div>
+
+  <section class="result" id="resultSection" aria-live="polite">
+    <h2>Check before you download</h2>
+    <p class="result-sub" id="resultSub"></p>
+
+    <div class="alert" id="verdictBox"></div>
+
+    <div class="check" id="checkList" style="margin-top:20px"></div>
+
+    <div class="download-row">
+      <button class="btn btn-red" id="downloadBtn" type="button">Download Excel file</button>
+    </div>
+    <div class="again-row">
+      <button class="btn btn-ghost" id="againBtn" type="button">Process another PDF</button>
+    </div>
+
+    <h3 id="previewHeading">First records</h3>
+    <p class="preview-note" id="previewNote"></p>
+    <div class="preview" id="previewList"></div>
+
+    <p class="sheets-note" id="sheetsNote">The Excel file has two sheets: <b>Data</b> with all employee records, and <b>Check</b> with the totals above. The file name is the same as your PDF.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+/* WPS Special extractor. Works in browser (pdfjsLib global) and Node tests. */
+(function (global) {
+  'use strict';
+
+  function median(arr) {
+    if (!arr.length) return NaN;
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    return s[Math.floor(s.length / 2)];
+  }
+  function isPairDoubled(s) {
+    if (!s || s.length < 4 || s.length % 2 !== 0) return false;
+    for (var i = 0; i < s.length; i += 2) if (s[i] !== s[i + 1]) return false;
+    return true;
+  }
+  function collapseDoubled(s) {
+    if (!isPairDoubled(s)) return s;
+    var out = '';
+    for (var i = 0; i < s.length; i += 2) out += s[i];
+    return out;
+  }
+  function mul(m1, m2) {
+    return [
+      m1[0] * m2[0] + m1[2] * m2[1],
+      m1[1] * m2[0] + m1[3] * m2[1],
+      m1[0] * m2[2] + m1[2] * m2[3],
+      m1[1] * m2[2] + m1[3] * m2[3],
+      m1[0] * m2[4] + m1[2] * m2[5] + m1[4],
+      m1[1] * m2[4] + m1[3] * m2[5] + m1[5]
+    ];
+  }
+  function applyMat(m, x, y) {
+    return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  }
+
+  async function extractWps(pdfjsLib, data, onProgress) {
+    var doc = await pdfjsLib.getDocument({ data: data }).promise;
+    var OPS = pdfjsLib.OPS;
+    var inv = {};
+    Object.keys(OPS).forEach(function (k) { inv[OPS[k]] = k; });
+
+    // Detect documents where every glyph is merged into one doubled string
+    // (e.g. "PPaaiidd::"). Only then is pair-collapsing safe; otherwise a
+    // real index like 1100 or 1122 would be damaged.
+    var doubledMode = false;
+    try {
+      var firstPage = await doc.getPage(1);
+      var tc1 = await firstPage.getTextContent();
+      var dbl = 0;
+      tc1.items.forEach(function (it) {
+        var s = it.str || '';
+        if (s.length >= 6 && /[A-Za-z]/.test(s) && isPairDoubled(s)) dbl++;
+      });
+      doubledMode = dbl >= 3;
+    } catch (e) { /* keep false */ }
+    function fixStr(s) { return doubledMode ? collapseDoubled(s) : s; }
+
+    var words = [];   // {text,x0,x1,gy,page}
+    var icons = [];   // {x,gy,color,page}
+    var pageWidths = [];
+    var offsetY = 0;
+
+    for (var p = 1; p <= doc.numPages; p++) {
+      var page = await doc.getPage(p);
+      var vp = page.getViewport({ scale: 1 });
+      pageWidths.push(vp.width);
+
+      var tc = await page.getTextContent();
+      // Dedupe fake-bold copies: same text at almost the same position.
+      var byStr = {};
+      var kept = [];
+      tc.items.forEach(function (it) {
+        var str = fixStr(it.str || '');
+        if (!str.trim()) return;
+        var x = it.transform[4], y = it.transform[5];
+        var arr = byStr[str] || (byStr[str] = []);
+        for (var i = 0; i < arr.length; i++) {
+          if (Math.abs(arr[i].x - x) < 1.5 && Math.abs(arr[i].y - y) < 1.5) return;
+        }
+        var rec = { str: str, x: x, y: y, w: it.width || 0 };
+        arr.push(rec);
+        kept.push(rec);
+      });
+      kept.forEach(function (rec) {
+        var gy = offsetY + (vp.height - rec.y);
+        var re = /\S+/g, m;
+        while ((m = re.exec(rec.str)) !== null) {
+          var len = rec.str.length || 1;
+          words.push({
+            text: fixStr(m[0]),
+            x0: rec.x + rec.w * (m.index / len),
+            x1: rec.x + rec.w * ((m.index + m[0].length) / len),
+            gy: gy,
+            page: p
+          });
+        }
+      });
+
+      // WPS tick/cross icons: green or red stroked/filled small paths.
+      try {
+        var ops = await page.getOperatorList();
+        var ctm = vp.transform.slice();
+        var stack = [];
+        var stroke = null, fill = null, lastPath = null, lastCtm = null;
+        for (var i = 0; i < ops.fnArray.length; i++) {
+          var n = inv[ops.fnArray[i]];
+          var a = ops.argsArray[i];
+          if (n === 'save') stack.push(ctm.slice());
+          else if (n === 'restore') ctm = stack.pop() || ctm;
+          else if (n === 'transform') ctm = mul(ctm, Array.prototype.slice.call(a));
+          else if (n === 'setStrokeRGBColor') stroke = Array.prototype.slice.call(a);
+          else if (n === 'setFillRGBColor') fill = Array.prototype.slice.call(a);
+          else if (n === 'constructPath') { lastPath = a; lastCtm = ctm.slice(); }
+          else if (n === 'stroke' || n === 'fill' || n === 'eoFill' || n === 'fillStroke' || n === 'eoFillStroke') {
+            var col = (n === 'stroke') ? stroke : fill;
+            if (!col || !lastPath) continue;
+            var isGreen = col[1] > 90 && col[1] > col[0] + 30 && col[1] > col[2] + 20;
+            var isRed = col[0] > 140 && col[0] > col[1] + 50 && col[0] > col[2] + 50;
+            // Gold/yellow icon = not covered / not meeting WPS, shown as No.
+            var isGold = col[0] > 140 && col[1] > 90 && col[2] < 100 &&
+              col[0] > col[2] + 60 && col[1] > col[2] + 40;
+            if (!isGreen && !isRed && !isGold) continue;
+            var pathOps = Array.prototype.slice.call(lastPath[0]);
+            var coords = Array.prototype.slice.call(lastPath[1]);
+            var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, j;
+            if (pathOps.indexOf(19) !== -1) { // rectangle: x,y,w,h
+              for (j = 0; j + 3 < coords.length; j += 4) {
+                minX = Math.min(minX, coords[j]); maxX = Math.max(maxX, coords[j] + coords[j + 2]);
+                minY = Math.min(minY, coords[j + 1]); maxY = Math.max(maxY, coords[j + 1] + coords[j + 3]);
+              }
+            } else {
+              for (j = 0; j + 1 < coords.length; j += 2) {
+                minX = Math.min(minX, coords[j]); maxX = Math.max(maxX, coords[j]);
+                minY = Math.min(minY, coords[j + 1]); maxY = Math.max(maxY, coords[j + 1]);
+              }
+            }
+            if (!isFinite(minX)) continue;
+            var c = applyMat(lastCtm, (minX + maxX) / 2, (minY + maxY) / 2);
+            var p1 = applyMat(lastCtm, minX, minY);
+            var p2 = applyMat(lastCtm, maxX, maxY);
+            if (Math.abs(p2[0] - p1[0]) > 50 || Math.abs(p2[1] - p1[1]) > 50) continue;
+            icons.push({ x: c[0], gy: offsetY + c[1], color: isGreen ? 'green' : (isRed ? 'red' : 'gold'), page: p });
+          }
+        }
+      } catch (e) { /* icons are best-effort; text still extracts */ }
+
+      offsetY += vp.height;
+      if (onProgress) onProgress(p, doc.numPages);
+      // Let the browser paint the progress bar on large files.
+      if (p % 4 === 0) await new Promise(function (r) { setTimeout(r, 0); });
+    }
+
+    var scale = median(pageWidths) / 595;
+    if (!isFinite(scale) || scale <= 0) scale = 1;
+
+    // Columns from the repeated table header, never fixed numbers.
+    var personWords = words.filter(function (w) { return w.text === 'Person'; });
+    var salaryWords = words.filter(function (w) { return w.text === 'Salary'; });
+    var headerGys = [];
+    personWords.forEach(function (pw) {
+      if (salaryWords.some(function (sw) { return Math.abs(sw.gy - pw.gy) < 3; })) headerGys.push(pw.gy);
+    });
+    function onHeader(w) {
+      return headerGys.some(function (gy) { return Math.abs(w.gy - gy) < 3; });
+    }
+    var hashX = median(words.filter(function (w) { return w.text === '#' && onHeader(w); }).map(function (w) { return w.x0; }));
+    var salaryHeaderX = median(salaryWords.filter(onHeader).map(function (w) { return w.x0; }));
+    if (!isFinite(hashX) || !isFinite(salaryHeaderX)) {
+      throw new Error('This PDF does not look like a Special PDF. The employee table header was not found.');
+    }
+    var nameX = hashX + 25 * scale;
+    var salaryX = salaryHeaderX - 30 * scale;
+    var wpsX = salaryHeaderX + 55 * scale;
+
+    // Total employees from the page-1 summary.
+    var totalEmployees = null;
+    var page1 = words.filter(function (w) { return w.page === 1; });
+    var label = null;
+    for (var li = 0; li < page1.length; li++) {
+      if (page1[li].text === 'Total' && page1.some(function (w) {
+        return w.text === 'Employees' && Math.abs(w.gy - page1[li].gy) < 3;
+      })) { label = page1[li]; break; }
+    }
+    if (label) {
+      var cands = page1.filter(function (w) {
+        return /^[\d,]+$/.test(w.text) && w.gy > label.gy - 6 && w.gy < label.gy + 40 * scale;
+      }).sort(function (a, b) { return Math.abs(a.gy - label.gy) - Math.abs(b.gy - label.gy); });
+      if (cands.length) totalEmployees = parseInt(cands[0].text.replace(/,/g, ''), 10);
+    }
+
+    // Record anchors: index numbers in the left column, in sequence.
+    var candAnchors = words.filter(function (w) {
+      return w.x0 < nameX && /^\d+$/.test(w.text);
+    }).sort(function (a, b) { return a.gy - b.gy; });
+    var anchors = [];
+    var expected = 1;
+    candAnchors.forEach(function (w) {
+      var v = parseInt(w.text, 10);
+      if (v >= expected && v <= expected + 3) {
+        anchors.push({ index: v, gy: w.gy, page: w.page, orphan: false });
+        expected = v + 1;
+      }
+    });
+    if (!anchors.length) {
+      throw new Error('No employee records were found in this PDF. Please check that it is a Special PDF.');
+    }
+
+    // Recover records whose index number is missing or clipped at a page
+    // break: insert a pseudo-anchor between the neighbouring records.
+    var withOrphans = [];
+    for (var ai = 0; ai < anchors.length; ai++) {
+      if (ai > 0) {
+        var prev = anchors[ai - 1], cur = anchors[ai];
+        var gap = cur.index - prev.index;
+        if (gap > 1) {
+          // Clipped index tokens (e.g. "10" for 1100) sitting between them.
+          var clipped = candAnchors.filter(function (w) {
+            return w.gy > prev.gy + 5 && w.gy < cur.gy - 5;
+          });
+          // Code words between them also mark the orphan rows.
+          var codesBetween = words.filter(function (w) {
+            return w.x0 >= nameX && w.x0 < salaryX && /^\d{10,}$/.test(w.text) &&
+              w.gy > prev.gy + 15 * scale && w.gy < cur.gy - 5;
+          }).sort(function (a, b) { return a.gy - b.gy; });
+          for (var k = 1; k < gap; k++) {
+            var gy;
+            if (clipped[k - 1]) gy = clipped[k - 1].gy;
+            else if (codesBetween[k - 1]) gy = codesBetween[k - 1].gy - 7 * scale;
+            else gy = prev.gy + (cur.gy - prev.gy) * (k / gap);
+            withOrphans.push({ index: prev.index + k, gy: gy, page: cur.page, orphan: true });
+          }
+        }
+      }
+      withOrphans.push(anchors[ai]);
+    }
+    anchors = withOrphans.sort(function (a, b) { return a.index - b.index; });
+
+    var headerTokens = {
+      'Person': 1, 'Name/Code': 1, 'Salary': 1, 'WPS': 1, 'Fulfillment': 1, '#': 1,
+      'Employees/': 1, 'Employees': 1, 'Ministry': 1, 'Human': 1, 'Resources': 1,
+      'Emiratisation': 1, 'Version': 1, 'Establishment': 1, 'Statement/': 1,
+      'Statement': 1, 'Details/': 1, 'Summary/': 1, 'Tasheel': 1, 'System)': 1,
+      'generated': 1, 'Report': 1, 'Transaction': 1, 'Number:': 1, 'Date:': 1,
+      'Temporarily': 1, 'reduced': 1, 'wage': 1, 'Total': 1, 'Covered': 1,
+      'Meeting': 1, 'Requirement': 1, 'Count': 1, 'Ratio/': 1, 'Status/': 1,
+      'Blocked': 1, 'Company': 1, 'Code/Category': 1
+    };
+
+    var wordsByGy = words.slice().sort(function (a, b) { return a.gy - b.gy; });
+    var iconsByGy = icons.slice().sort(function (a, b) { return a.gy - b.gy; });
+    function sliceByGy(arr, top, bottom) {
+      var lo = 0, hi = arr.length;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (arr[mid].gy < top) lo = mid + 1; else hi = mid; }
+      var out = [];
+      for (var i = lo; i < arr.length && arr[i].gy <= bottom; i++) out.push(arr[i]);
+      return out;
+    }
+
+    function extractRecord(anchor, zoneTop, zoneBottom) {
+      var zoneWords = sliceByGy(wordsByGy, zoneTop, zoneBottom);
+      var inZone = function (w) { return true; };
+
+      // Name: English words in the name column above the index, before "/".
+      var nameWords = zoneWords.filter(function (w) {
+        return inZone(w) && w.x0 >= nameX && w.x0 < salaryX && w.gy < anchor.gy - 1 &&
+          /[A-Za-z]/.test(w.text) && !headerTokens[w.text] &&
+          /^[A-Za-z][A-Za-z.'-]*\/?$/.test(w.text);
+      }).sort(function (a, b) { return a.gy - b.gy || a.x0 - b.x0; });
+      var lines = [];
+      nameWords.forEach(function (w) {
+        var line = null;
+        for (var i = 0; i < lines.length; i++) {
+          if (Math.abs(lines[i].gy - w.gy) < 3) { line = lines[i]; break; }
+        }
+        if (!line) { line = { gy: w.gy, parts: [] }; lines.push(line); }
+        line.parts.push(w);
+      });
+      lines.sort(function (a, b) { return a.gy - b.gy; });
+      // The real name sits just above the index. Lines far above it are
+      // page footer/header text that falls inside the zone at a page
+      // break; only use them if no close name line exists (split record).
+      var closeLines = lines.filter(function (line) {
+        return line.gy >= anchor.gy - 22 * scale;
+      });
+      var useLines = closeLines.length ? closeLines : lines;
+      var seenLines = {};
+      var nameParts = [];
+      useLines.forEach(function (line) {
+        var text = line.parts.sort(function (a, b) { return a.x0 - b.x0; })
+          .map(function (w) { return w.text; }).join(' ');
+        if (seenLines[text]) return; // same name repeated across a page break
+        seenLines[text] = 1;
+        nameParts.push(text);
+      });
+      var name = nameParts.join(' ').split('/')[0].replace(/\s+/g, ' ').trim();
+
+      // Code: 10+ digit word in the name column, closest to just below index.
+      var codeCands = zoneWords.filter(function (w) {
+        return inZone(w) && w.x0 >= nameX && w.x0 < salaryX &&
+          /^\d{10,}$/.test(w.text) && w.gy >= anchor.gy - 2 * scale;
+      }).sort(function (a, b) {
+        return Math.abs(a.gy - (anchor.gy + 7 * scale)) - Math.abs(b.gy - (anchor.gy + 7 * scale));
+      });
+      var code = codeCands.length ? codeCands[0].text : '';
+
+      // Amounts in the salary column.
+      var amounts = [];
+      var labelWords = [];
+      zoneWords.forEach(function (w) {
+        if (w.x0 < salaryX || w.x0 >= wpsX) return;
+        var m = w.text.match(/^(Paid|Contract):([\d,]+(?:\.\d+)?)$/);
+        if (m) { amounts.push({ value: parseFloat(m[2].replace(/,/g, '')), gy: w.gy, label: m[1] }); return; }
+        m = w.text.match(/^(Paid|Contract):$/);
+        if (m) { labelWords.push({ label: m[1], gy: w.gy }); return; }
+        if (/^[\d,]+(?:\.\d+)?$/.test(w.text) && w.text.replace(/[,.]/g, '').length < 10) {
+          amounts.push({ value: parseFloat(w.text.replace(/,/g, '')), gy: w.gy, label: null });
+        }
+      });
+      amounts.forEach(function (amt) {
+        if (amt.label) return;
+        for (var i = 0; i < labelWords.length; i++) {
+          if (Math.abs(labelWords[i].gy - amt.gy) < 3) { amt.label = labelWords[i].label; break; }
+        }
+      });
+      amounts.sort(function (a, b) { return a.gy - b.gy; });
+      // Verified positional rule: Paid is the last salary amount above the
+      // index, Contract is the first salary amount at or below it. This
+      // also handles the extra "temporarily reduced wage" amount line.
+      var paid = null, contract = null;
+      var above = amounts.filter(function (a) { return a.gy < anchor.gy; });
+      if (above.length) paid = above[above.length - 1].value;
+      var below = amounts.filter(function (a) { return a.gy >= anchor.gy; });
+      if (below.length) contract = below[0].value;
+
+      // WPS icon closest to the index line, in the WPS column.
+      var iconCands = sliceByGy(iconsByGy, zoneTop, zoneBottom).filter(function (ic) {
+        return ic.x >= wpsX;
+      }).sort(function (a, b) {
+        return Math.abs(a.gy - anchor.gy) - Math.abs(b.gy - anchor.gy);
+      });
+      var wps = '';
+      if (iconCands.length) wps = iconCands[0].color === 'green' ? 'Yes' : 'No';
+
+      return {
+        index: anchor.index,
+        name: name,
+        code: code,
+        paid: paid,
+        contract: contract,
+        wps: wps
+      };
+    }
+
+    var records = anchors.map(function (anchor, i) {
+      var zoneTop = i > 0 ? anchors[i - 1].gy + 10 * scale : anchor.gy - 22 * scale;
+      var zoneBottom = i < anchors.length - 1 ? anchors[i + 1].gy - 10 * scale : anchor.gy + 22 * scale;
+      return extractRecord(anchor, zoneTop, zoneBottom);
+    });
+
+    // Validation summary.
+    var seenCodes = {}, duplicateCodes = 0, blankFields = 0;
+    var paidTotal = 0, contractTotal = 0, wpsYes = 0, wpsNo = 0;
+    var indexes = {};
+    records.forEach(function (r) {
+      indexes[r.index] = 1;
+      if (r.code) {
+        if (seenCodes[r.code]) duplicateCodes++;
+        seenCodes[r.code] = 1;
+      }
+      if (!r.name) blankFields++;
+      if (!r.code) blankFields++;
+      if (r.paid === null) blankFields++; else paidTotal += r.paid;
+      if (r.contract === null) blankFields++; else contractTotal += r.contract;
+      if (!r.wps) blankFields++;
+      else if (r.wps === 'Yes') wpsYes++; else wpsNo++;
+    });
+    var maxIndex = records.length ? records[records.length - 1].index : 0;
+    var missingIndexes = 0;
+    var limit = totalEmployees || maxIndex;
+    for (var mi = 1; mi <= limit; mi++) if (!indexes[mi]) missingIndexes++;
+
+    return {
+      records: records,
+      check: {
+        totalEmployees: totalEmployees,
+        recordsExtracted: records.length,
+        missingIndexes: missingIndexes,
+        duplicateCodes: duplicateCodes,
+        blankFields: blankFields,
+        paidTotal: paidTotal,
+        contractTotal: contractTotal,
+        wpsYes: wpsYes,
+        wpsNo: wpsNo
+      },
+      pages: doc.numPages
+    };
+  }
+
+  global.WpsExtractor = { extractWps: extractWps };
+  if (typeof module !== 'undefined' && module.exports) module.exports = global.WpsExtractor;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* General table extractor: best-effort rows/columns from positioned text.
+   Works in browser (pdfjsLib global) and Node tests. */
+(function (global) {
+  'use strict';
+
+  function median(arr) {
+    if (!arr.length) return NaN;
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    return s[Math.floor(s.length / 2)];
+  }
+
+  // Group positioned items into visual rows by baseline Y. The tolerance
+  // follows the font height, so small and large text both group well.
+  function groupRows(items) {
+    var sorted = items.slice().sort(function (a, b) {
+      return b.y - a.y || a.x - b.x;
+    });
+    var rows = [];
+    sorted.forEach(function (it) {
+      var tol = Math.max(2, it.h * 0.5);
+      var row = null;
+      for (var i = rows.length - 1; i >= 0; i--) {
+        if (Math.abs(rows[i].y - it.y) <= Math.max(tol, rows[i].tol)) { row = rows[i]; break; }
+        if (rows[i].y - it.y > tol + 4) break;
+      }
+      if (!row) {
+        row = { y: it.y, tol: tol, items: [] };
+        rows.push(row);
+      }
+      row.items.push(it);
+    });
+    rows.forEach(function (row) {
+      row.items.sort(function (a, b) { return a.x - b.x; });
+    });
+    return rows;
+  }
+
+  // Find the emptiest vertical band between two column starts; its centre
+  // is the boundary, so right-aligned numbers stay in their own column.
+  function findBoundary(rows, leftStart, rightStart, scale) {
+    var from = leftStart + 8 * scale;
+    var to = rightStart - 2 * scale;
+    if (to <= from) return (leftStart + rightStart) / 2;
+    var step = Math.max(1, 2 * scale);
+    var best = null; // {occ, start, end} longest run of lowest occupancy
+    var runStart = from, runOcc = null;
+    function occupancy(x) {
+      var n = 0;
+      rows.forEach(function (row) {
+        for (var i = 0; i < row.items.length; i++) {
+          var it = row.items[i];
+          if (it.x < x && it.x1 > x) { n++; break; }
+        }
+      });
+      return n;
+    }
+    for (var x = from; x <= to + step; x += step) {
+      var occ = x > to ? -1 : occupancy(x);
+      if (runOcc === null) { runOcc = occ; runStart = x; }
+      if (occ !== runOcc) {
+        var run = { occ: runOcc, start: runStart, end: x - step };
+        if (!best || run.occ < best.occ ||
+            (run.occ === best.occ && (run.end - run.start) > (best.end - best.start))) {
+          best = run;
+        }
+        runOcc = occ; runStart = x;
+      }
+    }
+    if (!best) return (leftStart + rightStart) / 2;
+    return (best.start + best.end) / 2;
+  }
+
+  // Column starts are X positions where text begins in many rows. Large
+  // gaps inside a row also count: an item starting far right of the
+  // previous item's end, at a position other rows share, is a column.
+  function detectBoundaries(rows, scale) {
+    var clusters = [];
+    rows.forEach(function (row, ri) {
+      row.items.forEach(function (it, ii) {
+        var gapBefore = ii === 0 ? Infinity : it.x - row.items[ii - 1].x1;
+        var c = null;
+        for (var i = 0; i < clusters.length; i++) {
+          if (Math.abs(clusters[i].x - it.x) <= 9 * scale) { c = clusters[i]; break; }
+        }
+        if (!c) {
+          c = { x: it.x, sum: 0, count: 0, rowSet: {}, gapRows: {}, firstRows: {} };
+          clusters.push(c);
+        }
+        c.sum += it.x; c.count++; c.rowSet[ri] = 1;
+        if (gapBefore > 12 * scale) c.gapRows[ri] = 1;
+        if (ii === 0) c.firstRows[ri] = 1;
+      });
+    });
+    clusters.forEach(function (c) {
+      c.x = c.sum / c.count;
+      c.support = Object.keys(c.rowSet).length;
+      c.gapSupport = Object.keys(c.gapRows).length;
+      c.firstSupport = Object.keys(c.firstRows).length;
+    });
+    if (!clusters.length) return [];
+
+    // A real column start follows a wide gap, or begins the row. Plain
+    // word starts inside a sentence do neither, so they are not columns.
+    var minSupport = rows.length >= 12
+      ? Math.max(2, Math.ceil(rows.length * 0.1)) : 2;
+    var cols = clusters.filter(function (c) {
+      return c.gapSupport >= minSupport || c.firstSupport >= minSupport;
+    }).sort(function (a, b) { return a.x - b.x; });
+
+    // Always keep the leftmost text position as the first column.
+    var leftmost = clusters.slice().sort(function (a, b) { return a.x - b.x; })[0];
+    if (!cols.length || cols[0].x > leftmost.x + 22 * scale) {
+      cols.unshift(leftmost);
+    }
+
+    // Merge starts that are too close to be separate columns, keeping
+    // the position supported by more rows.
+    var merged = [];
+    cols.forEach(function (c) {
+      var last = merged[merged.length - 1];
+      if (last && c.x - last.x < 22 * scale) {
+        if (c.support > last.support) { last.x = c.x; last.support = c.support; }
+      } else {
+        merged.push({ x: c.x, support: c.support });
+      }
+    });
+    cols = merged;
+
+    if (cols.length > 24) {
+      cols = cols.slice()
+        .sort(function (a, b) { return b.support - a.support; })
+        .slice(0, 24)
+        .sort(function (a, b) { return a.x - b.x; });
+    }
+
+    var bounds = [];
+    for (var i = 0; i + 1 < cols.length; i++) {
+      bounds.push(findBoundary(rows, cols[i].x, cols[i + 1].x, scale));
+    }
+    return bounds;
+  }
+
+  function cellValue(text) {
+    var t = text.trim();
+    // Purely numeric cells become numbers. Leading-zero codes stay text.
+    var m = t.match(/^([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?$/);
+    if (m) {
+      var intPart = m[2].replace(/,/g, '');
+      if (intPart.length > 1 && intPart[0] === '0' && !m[3]) return t;
+      if (intPart.length > 12 && !m[3]) return t; // long ID, not an amount
+      return parseFloat((m[1] === '-' ? '-' : '') + intPart + (m[3] || ''));
+    }
+    var paren = t.match(/^\((\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\)$/);
+    if (paren) {
+      return -parseFloat(paren[1].replace(/,/g, '') + (paren[2] || ''));
+    }
+    return t;
+  }
+
+  async function extractGeneral(pdfjsLib, data, onProgress) {
+    var doc = await pdfjsLib.getDocument({ data: data }).promise;
+    var pageData = [];
+    var totalTextItems = 0;
+    var totalRows = 0;
+    var maxColumns = 0;
+
+    for (var p = 1; p <= doc.numPages; p++) {
+      var page = await doc.getPage(p);
+      var vp = page.getViewport({ scale: 1 });
+      var scale = vp.width / 595;
+      if (!isFinite(scale) || scale <= 0) scale = 1;
+      scale = Math.min(2, Math.max(0.5, scale));
+
+      var tc = await page.getTextContent();
+      // Dedupe fake-bold copies: same text at almost the same position.
+      var byStr = {};
+      var items = [];
+      tc.items.forEach(function (it) {
+        var str = (it.str || '').replace(/\s+/g, ' ').trim();
+        if (!str) return;
+        var x = it.transform[4], y = it.transform[5];
+        var arr = byStr[str] || (byStr[str] = []);
+        for (var i = 0; i < arr.length; i++) {
+          if (Math.abs(arr[i].x - x) < 1.5 && Math.abs(arr[i].y - y) < 1.5) return;
+        }
+        var h = Math.hypot(it.transform[2], it.transform[3]) || it.height || 10;
+        var rec = { text: str, x: x, x1: x + (it.width || 0), y: y, h: h };
+        arr.push(rec);
+        items.push(rec);
+      });
+      totalTextItems += items.length;
+
+      var rows = groupRows(items);
+      var bounds = detectBoundaries(rows, scale);
+      var columns = bounds.length + 1;
+      if (rows.length) maxColumns = Math.max(maxColumns, columns);
+
+      var outRows = rows.map(function (row) {
+        var cells = [];
+        for (var c = 0; c < columns; c++) cells.push([]);
+        row.items.forEach(function (it) {
+          var col = 0;
+          while (col < bounds.length && it.x >= bounds[col]) col++;
+          cells[col].push(it.text);
+        });
+        return cells.map(function (parts) {
+          return cellValue(parts.join(' '));
+        });
+      }).filter(function (cells) {
+        return cells.some(function (v) { return v !== ''; });
+      });
+
+      totalRows += outRows.length;
+      pageData.push({ page: p, rows: outRows, columns: columns });
+
+      if (onProgress) onProgress(p, doc.numPages);
+      if (p % 4 === 0) await new Promise(function (r) { setTimeout(r, 0); });
+    }
+
+    if (!totalTextItems || !totalRows) {
+      throw new Error('This PDF has no readable text. It may be a scanned or image PDF, which this tool cannot read. Please use a PDF with selectable text.');
+    }
+
+    return {
+      kind: 'general',
+      pageData: pageData,
+      pages: doc.numPages,
+      check: {
+        pages: doc.numPages,
+        rowsFound: totalRows,
+        columnsFound: maxColumns
+      }
+    };
+  }
+
+  global.GeneralTableExtractor = { extractGeneral: extractGeneral };
+  if (typeof module !== 'undefined' && module.exports) module.exports = global.GeneralTableExtractor;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var fileInput = document.getElementById('fileInput');
+  var dropZone = document.getElementById('dropZone');
+  var fileLine = document.getElementById('fileLine');
+  var fileNameEl = document.getElementById('fileName');
+  var fileSizeEl = document.getElementById('fileSize');
+  var processRow = document.getElementById('processRow');
+  var processBtn = document.getElementById('processBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressBar = document.getElementById('progressBar');
+  var progressText = document.getElementById('progressText');
+  var errorBox = document.getElementById('errorBox');
+  var resultSection = document.getElementById('resultSection');
+  var resultSub = document.getElementById('resultSub');
+  var verdictBox = document.getElementById('verdictBox');
+  var checkList = document.getElementById('checkList');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var againBtn = document.getElementById('againBtn');
+  var previewNote = document.getElementById('previewNote');
+  var previewList = document.getElementById('previewList');
+  var previewHeading = document.getElementById('previewHeading');
+  var sheetsNote = document.getElementById('sheetsNote');
+  var lede = document.getElementById('lede');
+  var modeHint = document.getElementById('modeHint');
+  var modeSalaryBtn = document.getElementById('modeSalary');
+  var modeGeneralBtn = document.getElementById('modeGeneral');
+  var step1Text = document.getElementById('step1Text');
+  var step2Text = document.getElementById('step2Text');
+  var step3Text = document.getElementById('step3Text');
+
+  var chosenFile = null;
+  var lastResult = null;
+  var busy = false;
+  var mode = 'salary';
+
+  function setMode(next) {
+    if (busy || next === mode) return;
+    mode = next;
+    lastResult = null;
+    resultSection.classList.remove('show');
+    clearError();
+    modeSalaryBtn.setAttribute('aria-pressed', mode === 'salary' ? 'true' : 'false');
+    modeGeneralBtn.setAttribute('aria-pressed', mode === 'general' ? 'true' : 'false');
+    if (mode === 'general') {
+      lede.textContent = 'Upload any PDF with tables and download an Excel file with the rows and columns the tool finds.';
+      modeHint.textContent = 'For other PDFs with tables. Please check the Excel after download.';
+      step1Text.textContent = 'Pick a PDF with a table.';
+      step2Text.textContent = 'The tool reads rows and columns.';
+      step3Text.textContent = 'Check the result, then save the file.';
+    } else {
+      lede.textContent = 'Upload a Special PDF and download an Excel file with Index, Name, Code, Paid, Contract and Status for every employee.';
+      modeHint.textContent = 'For Special PDFs.';
+      step1Text.textContent = 'Pick the Special file.';
+      step2Text.textContent = 'The tool reads every employee record.';
+      step3Text.textContent = 'Check the totals, then save the file.';
+    }
+  }
+  modeSalaryBtn.addEventListener('click', function () { setMode('salary'); });
+  modeGeneralBtn.addEventListener('click', function () { setMode('general'); });
+
+  function fmt(n) {
+    if (n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('en-US');
+  }
+  function fmtSize(bytes) {
+    if (bytes < 1024) return bytes + ' bytes';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+  }
+  function clearError() {
+    errorBox.textContent = '';
+    errorBox.classList.remove('show');
+  }
+  function setBusy(on) {
+    busy = on;
+    processBtn.disabled = on;
+    downloadBtn.disabled = on;
+    progressWrap.classList.toggle('show', on);
+    if (!on) progressBar.style.width = '0%';
+  }
+
+  function chooseFile(file) {
+    clearError();
+    if (!file) return;
+    var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    if (!isPdf) {
+      showError('This file is not a PDF. Please choose the Special PDF file.');
+      return;
+    }
+    chosenFile = file;
+    lastResult = null;
+    resultSection.classList.remove('show');
+    fileNameEl.textContent = file.name;
+    fileSizeEl.textContent = fmtSize(file.size);
+    fileLine.classList.add('show');
+    processRow.classList.add('show');
+    processBtn.disabled = false;
+  }
+
+  fileInput.addEventListener('change', function () {
+    chooseFile(fileInput.files && fileInput.files[0]);
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dropZone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      dropZone.classList.add('drag');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dropZone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      dropZone.classList.remove('drag');
+    });
+  });
+  dropZone.addEventListener('drop', function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0]) chooseFile(files[0]);
+  });
+
+  againBtn.addEventListener('click', function () {
+    chosenFile = null;
+    lastResult = null;
+    fileInput.value = '';
+    fileLine.classList.remove('show');
+    processRow.classList.remove('show');
+    resultSection.classList.remove('show');
+    clearError();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    fileInput.click();
+  });
+
+  processBtn.addEventListener('click', async function () {
+    if (!chosenFile || busy) return;
+    clearError();
+    resultSection.classList.remove('show');
+
+    if (typeof pdfjsLib === 'undefined' || typeof ExcelJS === 'undefined' ||
+        !window.WpsExtractor || !window.GeneralTableExtractor) {
+      showError('The tool could not load fully. Please check your internet connection and reload this page, then try again.');
+      return;
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    setBusy(true);
+    progressText.textContent = 'Reading PDF…';
+    try {
+      var buffer = await chosenFile.arrayBuffer();
+      var onProgress = function (page, total) {
+        progressBar.style.width = Math.round((page / total) * 100) + '%';
+        progressText.textContent = 'Reading page ' + page + ' of ' + total + '…';
+      };
+      var result = mode === 'general'
+        ? await window.GeneralTableExtractor.extractGeneral(
+            pdfjsLib, new Uint8Array(buffer), onProgress)
+        : await window.WpsExtractor.extractWps(
+            pdfjsLib, new Uint8Array(buffer), onProgress);
+      lastResult = result;
+      renderResult(result);
+    } catch (err) {
+      var msg = (err && err.message) ? err.message : '';
+      if (/password/i.test(msg)) {
+        showError('This PDF is password protected. Please remove the password first, then try again.');
+      } else if (/Special PDF|No employee records|no readable text/i.test(msg)) {
+        showError(msg);
+      } else if (mode === 'general') {
+        showError('This PDF could not be read. Please check the file and try again.');
+      } else {
+        showError('This PDF could not be read. Please make sure it is a Special PDF, then try again.');
+      }
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  function renderResult(result) {
+    if (result.kind === 'general') { renderGeneralResult(result); return; }
+    var c = result.check;
+    resultSub.textContent = chosenFile.name + ' · ' + result.pages + ' pages';
+    previewHeading.textContent = 'First records';
+    sheetsNote.innerHTML = 'The Excel file has two sheets: <b>Data</b> with all employee records, and <b>Check</b> with the totals above. The file name is the same as your PDF.';
+
+    var problems = [];
+    if (c.totalEmployees === null) {
+      problems.push('the total employees number could not be read from the PDF summary');
+    } else if (c.recordsExtracted !== c.totalEmployees) {
+      problems.push('records extracted (' + fmt(c.recordsExtracted) + ') do not match total employees in the PDF (' + fmt(c.totalEmployees) + ')');
+    }
+    if (c.missingIndexes > 0) problems.push(fmt(c.missingIndexes) + ' index number(s) are missing');
+    if (c.duplicateCodes > 0) problems.push(fmt(c.duplicateCodes) + ' duplicate code(s) were found');
+    if (c.blankFields > 0) problems.push(fmt(c.blankFields) + ' field(s) are blank');
+
+    verdictBox.className = 'alert show ' + (problems.length ? 'alert-warn' : 'alert-ok');
+    if (problems.length) {
+      verdictBox.innerHTML = '<b>Please check carefully.</b> ' +
+        'The Excel file is ready, but ' + problems.join('; ') + '.';
+    } else {
+      verdictBox.innerHTML = '<b>All records match.</b> ' +
+        'Every employee in the PDF was extracted, with no missing or blank fields.';
+    }
+
+    var rows = [
+      ['Total employees in PDF', fmt(c.totalEmployees), true],
+      ['Records extracted', fmt(c.recordsExtracted), true],
+      ['Missing index numbers', fmt(c.missingIndexes), false],
+      ['Duplicate codes', fmt(c.duplicateCodes), false],
+      ['Blank fields', fmt(c.blankFields), false],
+      ['Paid total', fmt(c.paidTotal), false],
+      ['Contract total', fmt(c.contractTotal), false],
+      ['Status Yes', fmt(c.wpsYes), false],
+      ['Status No', fmt(c.wpsNo), false]
+    ];
+    checkList.innerHTML = rows.map(function (r) {
+      return '<div class="row' + (r[2] ? ' total' : '') + '">' +
+        '<span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>';
+    }).join('');
+
+    var show = result.records.slice(0, 8);
+    previewNote.textContent = 'Showing the first ' + show.length + ' of ' +
+      fmt(result.records.length) + ' records. The Excel file has all of them.';
+    previewList.innerHTML = show.map(function (r) {
+      var pill = r.wps
+        ? '<span class="pill ' + (r.wps === 'Yes' ? 'pill-yes' : 'pill-no') + '">Status ' + r.wps + '</span>'
+        : '';
+      return '<div class="rec">' +
+        '<div class="rec-top"><span class="idx">' + r.index + '</span>' +
+        '<span class="nm">' + escapeHtml(r.name || '(blank name)') + '</span></div>' +
+        '<div class="rec-sub">Code ' + escapeHtml(r.code || '—') +
+        ' · Paid ' + fmt(r.paid) + ' · Contract ' + fmt(r.contract) + ' ' + pill + '</div>' +
+        '</div>';
+    }).join('');
+
+    resultSection.classList.add('show');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderGeneralResult(result) {
+    var c = result.check;
+    resultSub.textContent = chosenFile.name + ' · ' + result.pages + ' pages';
+    previewHeading.textContent = 'First rows';
+    sheetsNote.innerHTML = 'The Excel file has two sheets: <b>Table</b> with all rows found and a Page column, and <b>Check</b> with the summary above. The file name is the same as your PDF.';
+
+    verdictBox.className = 'alert show alert-warn';
+    verdictBox.innerHTML = '<b>Table extracted.</b> ' +
+      'General table mode is a best try. Please check the Excel after download.';
+
+    var rows = [
+      ['Pages', fmt(c.pages), true],
+      ['Rows found', fmt(c.rowsFound), true],
+      ['Columns found', fmt(c.columnsFound), false]
+    ];
+    checkList.innerHTML = rows.map(function (r) {
+      return '<div class="row' + (r[2] ? ' total' : '') + '">' +
+        '<span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>';
+    }).join('');
+
+    var show = [];
+    result.pageData.forEach(function (pd) {
+      pd.rows.forEach(function (cells) {
+        if (show.length < 8) show.push({ page: pd.page, cells: cells });
+      });
+    });
+    previewNote.textContent = 'Showing the first ' + show.length + ' of ' +
+      fmt(c.rowsFound) + ' rows. The Excel file has all of them.';
+    previewList.innerHTML = show.map(function (r, i) {
+      var text = r.cells
+        .map(function (v) { return v === '' ? '—' : String(v); })
+        .join(' · ');
+      return '<div class="rec">' +
+        '<div class="rec-top"><span class="idx">' + (i + 1) + '</span>' +
+        '<span class="nm">' + escapeHtml(text) + '</span></div>' +
+        '<div class="rec-sub">Page ' + r.page + '</div>' +
+        '</div>';
+    }).join('');
+
+    resultSection.classList.add('show');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  downloadBtn.addEventListener('click', async function () {
+    if (!lastResult || !chosenFile || busy) return;
+    clearError();
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = 'Preparing Excel…';
+    try {
+      var buffer = lastResult.kind === 'general'
+        ? await buildGeneralExcel(lastResult)
+        : await buildExcel(lastResult);
+      var base = chosenFile.name.replace(/\.pdf$/i, '') || 'special';
+      var blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = base + '.xlsx';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    } catch (err) {
+      showError('The Excel file could not be prepared. Please process the PDF again.');
+    } finally {
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = 'Download Excel file';
+    }
+  });
+
+  async function buildExcel(result) {
+    var wb = new ExcelJS.Workbook();
+    var ws = wb.addWorksheet('Data');
+    ws.columns = [
+      { header: 'Index', key: 'index', width: 8 },
+      { header: 'Name', key: 'name', width: 44 },
+      { header: 'Code', key: 'code', width: 18 },
+      { header: 'Paid', key: 'paid', width: 13 },
+      { header: 'Contract', key: 'contract', width: 13 },
+      { header: 'Status', key: 'wps', width: 10 }
+    ];
+    result.records.forEach(function (r) {
+      ws.addRow({
+        index: r.index,
+        name: r.name || null,
+        code: r.code || null,
+        paid: r.paid,
+        contract: r.contract,
+        wps: r.wps || null
+      });
+    });
+    ws.getColumn('code').numFmt = '@';
+    ws.getColumn('paid').numFmt = '#,##0';
+    ws.getColumn('contract').numFmt = '#,##0';
+    ws.views = [{ state: 'frozen', ySplit: 1 }];
+    ws.autoFilter = { from: 'A1', to: 'F' + (result.records.length + 1) };
+    styleHeader(ws.getRow(1));
+
+    var c = result.check;
+    var check = wb.addWorksheet('Check');
+    check.columns = [
+      { header: 'Item', key: 'item', width: 34 },
+      { header: 'Value', key: 'value', width: 20 }
+    ];
+    [
+      ['Total employees in PDF', c.totalEmployees],
+      ['Records extracted', c.recordsExtracted],
+      ['Missing index count', c.missingIndexes],
+      ['Duplicate codes count', c.duplicateCodes],
+      ['Blank fields count', c.blankFields],
+      ['Paid total', c.paidTotal],
+      ['Contract total', c.contractTotal],
+      ['Status Yes count', c.wpsYes],
+      ['Status No count', c.wpsNo]
+    ].forEach(function (row) {
+      check.addRow({ item: row[0], value: row[1] });
+    });
+    check.getColumn('value').numFmt = '#,##0';
+    check.views = [{ state: 'frozen', ySplit: 1 }];
+    styleHeader(check.getRow(1));
+
+    return wb.xlsx.writeBuffer();
+  }
+
+  async function buildGeneralExcel(result) {
+    var wb = new ExcelJS.Workbook();
+    var ws = wb.addWorksheet('Table');
+    var columns = Math.max(1, result.check.columnsFound);
+    var headers = ['Page'];
+    for (var i = 1; i <= columns; i++) headers.push('Column ' + i);
+    ws.addRow(headers);
+
+    var widths = headers.map(function (h) { return h.length; });
+    result.pageData.forEach(function (pd) {
+      pd.rows.forEach(function (cells) {
+        var row = [pd.page];
+        for (var c = 0; c < columns; c++) {
+          var v = c < cells.length ? cells[c] : '';
+          row.push(v === '' ? null : v);
+          widths[c + 1] = Math.max(widths[c + 1], String(v).length);
+        }
+        ws.addRow(row);
+      });
+    });
+    widths.forEach(function (w, idx) {
+      ws.getColumn(idx + 1).width = idx === 0 ? 8 : Math.min(42, Math.max(11, w + 2));
+      if (idx > 0) ws.getColumn(idx + 1).numFmt = '#,##0.##';
+    });
+    ws.views = [{ state: 'frozen', ySplit: 1 }];
+    ws.autoFilter = {
+      from: 'A1',
+      to: ws.getColumn(columns + 1).letter + (result.check.rowsFound + 1)
+    };
+    styleHeader(ws.getRow(1));
+
+    var c = result.check;
+    var check = wb.addWorksheet('Check');
+    check.columns = [
+      { header: 'Item', key: 'item', width: 34 },
+      { header: 'Value', key: 'value', width: 20 }
+    ];
+    [
+      ['Pages', c.pages],
+      ['Rows found', c.rowsFound],
+      ['Columns found', c.columnsFound]
+    ].forEach(function (row) {
+      check.addRow({ item: row[0], value: row[1] });
+    });
+    check.getColumn('value').numFmt = '#,##0';
+    check.views = [{ state: 'frozen', ySplit: 1 }];
+    styleHeader(check.getRow(1));
+
+    return wb.xlsx.writeBuffer();
+  }
+
+  function styleHeader(row) {
+    row.font = { bold: true, color: { argb: 'FF211A13' } };
+    row.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEDE4D0' } };
+    row.alignment = { vertical: 'middle' };
+    row.height = 22;
+  }
+})();
+</script>
+</body>
+</html>
