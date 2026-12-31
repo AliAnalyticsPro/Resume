@@ -44,7 +44,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(
 .badge i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .eyebrow{font-family:"Space Mono",monospace;color:var(--lime);letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(46px,10.5vw,122px);line-height:.95;letter-spacing:-.025em;margin:24px 0}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(34px,8.2vw,122px);line-height:.98;letter-spacing:-.025em;margin:24px 0;overflow-wrap:break-word;max-width:100%}
 h1 .out{color:transparent;-webkit-text-stroke:2px var(--lime)}
 h1 .grad{background:linear-gradient(92deg,var(--lime),var(--lime2),#eaffb0,var(--lime));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:220% 0}}
@@ -106,10 +106,10 @@ section{padding:88px 0;position:relative}
 .bigcta:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 50% 110%,rgba(198,241,53,.20),transparent 65%);pointer-events:none}
 .bigcta h2{font-size:clamp(42px,7.5vw,84px)}
 footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mut);position:relative;overflow:hidden}
-.footname{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(52px,11vw,132px);line-height:.95;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px #33482f;white-space:nowrap;margin-bottom:36px}
+.footname{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(40px,9vw,132px);line-height:.95;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px #33482f;overflow-wrap:break-word;margin-bottom:36px}
 .footrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 footer a:hover{color:var(--lime)}
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal{opacity:1;transform:none}
 .reveal.on{opacity:1;transform:none}
 @media(max-width:820px){.links a:not(.cta){display:none}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.feature{grid-template-columns:1fr;padding:32px}section{padding:60px 0}.hero{padding:70px 0 48px}.mtrack span{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar i{width:var(--w)}}
@@ -209,8 +209,10 @@ document.documentElement.classList.add('js');document.getElementById('y').textCo
 const skills=['SQL','Python','Apps Script','BigQuery','Looker Studio','Google Sheets','Excel LAMBDA','Automation','Dashboards','Data Pipelines','Git & GitHub','HTML / CSS / JS','Figma UI'];
 const half=skills.map(s=>'<span>'+s+' <i>✦</i></span>').join('');
 document.getElementById('mtrack').innerHTML=half+half;
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const reveals=document.querySelectorAll('.reveal');
+const showAll=()=>reveals.forEach(el=>el.classList.add('on'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});reveals.forEach(el=>io.observe(el));}else{showAll()}
+setTimeout(showAll,1200);addEventListener('load',()=>setTimeout(showAll,600));
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
  const to=+x.target.dataset.to,t0=performance.now();
  (function tick(t){const p=Math.min((t-t0)/1400,1);x.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
@@ -240,49 +242,52 @@ if(matchMedia('(pointer:fine)').matches){
   b.addEventListener('pointerleave',function(){b.style.transform=''})});}
  if(reduced||!window.gsap||!window.ScrollTrigger){return;} // fallback: IO reveals already handle visibility
  gsap.registerPlugin(ScrollTrigger);
+ ScrollTrigger.config({ignoreMobileResize:true});
+ addEventListener('load',function(){ScrollTrigger.refresh()});
+ setTimeout(function(){ScrollTrigger.refresh()},800);
  // Hero entrance timeline
  gsap.timeline({defaults:{ease:'power3.out'}})
   .from('nav',{y:-70,opacity:0,duration:.7})
   .from('.badge',{y:26,opacity:0,duration:.6},'-=.35')
   .from('h1',{y:64,opacity:0,duration:.95},'-=.35')
   .from('.hero .lead',{y:36,opacity:0,duration:.75},'-=.55')
-  .from('.hero .btns .btn',{y:26,opacity:0,stagger:.12,duration:.6,clearProps:'transform'},'-=.45')
-  .from('.stat',{y:40,opacity:0,stagger:.1,duration:.7,clearProps:'transform'},'-=.35');
+  .from('.hero .btns .btn',{y:26,opacity:0,stagger:.12,duration:.6,clearProps:'opacity,transform'},'-=.45')
+  .from('.stat',{y:40,opacity:0,stagger:.1,duration:.7,clearProps:'opacity,transform'},'-=.35');
  // Parallax orbs + hero grid fade on scroll
- gsap.to('.orb1',{y:160,x:-60,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.orb2',{y:-110,x:50,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.orb1',{y:160,x:-60,scrollTrigger:{toggleActions:'play none none none',trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.orb2',{y:-110,x:50,scrollTrigger:{toggleActions:'play none none none',trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  // Marquee velocity reacts to scroll
  var track=document.getElementById('mtrack');
  ScrollTrigger.create({onUpdate:function(self){var v=Math.min(Math.abs(self.getVelocity())/900,4);
   track.style.animationDuration=(30/(1+v))+'s';}});
  // Section reveals (GSAP enhances; IO class kept as fallback)
  gsap.utils.toArray('section .wrap, .bigcta .wrap').forEach(function(el){
-  gsap.from(el,{y:56,opacity:0,duration:.9,ease:'power3.out',
-   scrollTrigger:{trigger:el,start:'top 86%'}});});
+  gsap.from(el,{immediateRender:false,y:40,duration:.9,ease:'power3.out',
+   scrollTrigger:{toggleActions:'play none none none',trigger:el,start:'top 86%'}});});
  // Cards stagger in
  gsap.utils.toArray('.grid').forEach(function(g){
-  gsap.from(g.children,{y:64,opacity:0,rotationX:small?0:8,stagger:.12,duration:.85,ease:'power3.out',clearProps:'transform',
-   scrollTrigger:{trigger:g,start:'top 85%'}});});
- gsap.from('.feature',{y:70,opacity:0,scale:.97,duration:1,ease:'power3.out',clearProps:'transform',
-  scrollTrigger:{trigger:'.feature',start:'top 85%'}});
+  gsap.from(g.children,{immediateRender:false,y:64,opacity:0,rotationX:small?0:8,stagger:.12,duration:.85,ease:'power3.out',clearProps:'opacity,transform',
+   scrollTrigger:{toggleActions:'play none none none',trigger:g,start:'top 85%'}});});
+ gsap.from('.feature',{immediateRender:false,y:70,opacity:0,scale:.97,duration:1,ease:'power3.out',clearProps:'opacity,transform',
+  scrollTrigger:{toggleActions:'play none none none',trigger:'.feature',start:'top 85%'}});
  // Skills bars animate on scroll (width from --w)
  gsap.utils.toArray('.skill').forEach(function(sk,i){
   var bar=sk.querySelector('.bar i'),w=getComputedStyle(bar).getPropertyValue('--w');
-  gsap.fromTo(bar,{width:0},{width:w,duration:1.25,delay:(i%2)*.12,ease:'power3.out',
-   scrollTrigger:{trigger:sk,start:'top 90%'}});
-  gsap.from(sk,{y:34,opacity:0,duration:.7,ease:'power3.out',clearProps:'transform',
-   scrollTrigger:{trigger:sk,start:'top 92%'}});});
+  gsap.fromTo(bar,{immediateRender:false,width:0},{immediateRender:false,width:w,duration:1.25,delay:(i%2)*.12,ease:'power3.out',
+   scrollTrigger:{toggleActions:'play none none none',trigger:sk,start:'top 90%'}});
+  gsap.from(sk,{immediateRender:false,y:34,opacity:0,duration:.7,ease:'power3.out',clearProps:'opacity,transform',
+   scrollTrigger:{toggleActions:'play none none none',trigger:sk,start:'top 92%'}});});
  // Story line draws + steps stagger
- gsap.fromTo('.storyline',{scaleY:0},{scaleY:1,ease:'none',
-  scrollTrigger:{trigger:'.story',start:'top 75%',end:'bottom 55%',scrub:1}});
+ gsap.fromTo('.storyline',{immediateRender:false,scaleY:0},{immediateRender:false,scaleY:1,ease:'none',
+  scrollTrigger:{toggleActions:'play none none none',trigger:'.story',start:'top 75%',end:'bottom 55%',scrub:1}});
  gsap.utils.toArray('.step').forEach(function(st){
-  gsap.from(st,{x:-44,opacity:0,duration:.8,ease:'power3.out',
-   scrollTrigger:{trigger:st,start:'top 88%'}});});
+  gsap.from(st,{immediateRender:false,x:-44,opacity:0,duration:.8,ease:'power3.out',
+   scrollTrigger:{toggleActions:'play none none none',trigger:st,start:'top 88%'}});});
  // Footer name slides in
- gsap.from('.footname',{x:-90,opacity:0,duration:1.1,ease:'power3.out',
-  scrollTrigger:{trigger:'footer',start:'top 92%'}});
+ gsap.from('.footname',{immediateRender:false,x:-90,opacity:0,duration:1.1,ease:'power3.out',
+  scrollTrigger:{toggleActions:'play none none none',trigger:'footer',start:'top 92%'}});
  // Flow chips pop in sequence
- gsap.from('.flow span',{y:22,opacity:0,scale:.9,stagger:.09,duration:.55,ease:'back.out(1.8)',clearProps:'transform',
-  scrollTrigger:{trigger:'.flow',start:'top 90%'}});
+ gsap.from('.flow span',{immediateRender:false,y:22,opacity:0,scale:.9,stagger:.09,duration:.55,ease:'back.out(1.8)',clearProps:'opacity,transform',
+  scrollTrigger:{toggleActions:'play none none none',trigger:'.flow',start:'top 90%'}});
 })();
 </script></body></html>
