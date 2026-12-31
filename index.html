@@ -544,6 +544,98 @@ html.fx .stag,html.fx .cliprev,html.fx h2.cliprev,html.fx2 .secfx{opacity:1!impo
 #about .lead{max-width:100%!important}
 @media(max-width:820px){section{padding:32px 0!important}.bigcta{padding:40px 0!important}.feature{padding:24px!important}.grid,.skills{margin-top:18px!important}}
 /*COMPACT-VISIBLE-END*/
+
+/*SNAPSCREEN-START*/
+/* One section per screen + full landing picture (Ali 2027-01-01) */
+:root{--navh:62px}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+nav{position:fixed!important;top:0;left:0;right:0;height:var(--navh);z-index:60}
+.navin{height:var(--navh);align-items:center}
+.marquee{height:45px;padding:10px 0!important;display:flex;align-items:center}
+@media(min-width:821px){
+ .hero,section{height:100dvh;min-height:100dvh;overflow:hidden;display:flex;align-items:center;padding:calc(var(--navh) + 14px) 0 24px!important;scroll-snap-align:start;scroll-snap-stop:always}
+ .hero{height:calc(100dvh - 45px);min-height:calc(100dvh - 45px)}
+ section>.wrap,.hero>.wrap{width:100%}
+ h2{font-size:clamp(32px,3.6vw,46px)!important;line-height:1.05!important}
+ .eyebrow{margin-bottom:2px}
+ /* full picture: contain, head-to-feet, right half, merged left edge only */
+ .hero-photo{width:44%!important;height:100%!important;opacity:.97!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%)!important;mask-image:linear-gradient(90deg,transparent,#000 16%)!important}
+ .hero-photo img{object-fit:contain!important;object-position:center bottom!important;width:100%;height:100%}
+ .hero-photo:after{background:linear-gradient(90deg,rgba(244,246,249,.72),rgba(244,246,249,.05) 42%,transparent 70%)!important}
+ .hero .lead{max-width:620px!important}
+ /* Work: 3x2 compact */
+ #work .grid{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px!important}
+ #work .card{padding:18px!important}#work .card h3{font-size:19px;margin:6px 0 8px}#work .card p{font-size:14px;line-height:1.45}
+ /* Projects: features side by side + 4 cards in a row, one screen */
+ #projects .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+ #projects .eyebrow,#projects h2,#projects .grid{grid-column:1/-1}
+ #projects h2{margin-bottom:2px!important}
+ #projects .feature{margin-top:0!important;padding:20px!important;gap:14px!important;grid-template-columns:1fr!important;align-content:start}
+ #projects .feature h3{font-size:26px!important;margin:6px 0 8px!important}
+ #projects .feature p{font-size:13.5px;line-height:1.45}
+ #projects .feature .btns{margin-top:12px}
+ #projects .mock{padding:14px;font-size:13px}
+ #projects .civic-shot img{height:104px;width:100%;object-fit:cover;border-radius:14px;display:block}
+ #projects .grid{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0!important}
+ #projects .card{padding:16px!important}#projects .card h3{font-size:17px;margin:6px 0 8px}#projects .card p{font-size:13px;line-height:1.42}
+ .tag{font-size:11px;padding:4px 9px;margin:8px 5px 0 0}
+ /* Skills: 3 columns x 4 rows */
+ #skills .skills{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px!important}
+ #skills .skill{padding:12px 16px!important}#skills .skill h3{font-size:16px}#skills .skill small{font-size:12.5px;line-height:1.4;display:block}
+ /* Story: 5 steps across */
+ #story .story{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+ #story .storyline{display:none}
+ #story .step{padding:16px!important;border:1px solid rgba(148,163,184,.35);border-radius:18px;background:rgba(255,255,255,.55)}
+ #story .step h3{font-size:17px;margin-bottom:8px}#story .step p{font-size:13px;line-height:1.45}
+ /* Contact + footer share the last screen */
+ #contact{height:56dvh;min-height:56dvh}
+ footer{height:44dvh;display:flex;align-items:center;padding:20px 0!important;scroll-snap-align:none}
+ footer .wrap{width:100%}
+ .footname{font-size:clamp(44px,7vw,84px);line-height:1}
+ footer .social-row{margin:14px 0 18px}
+}
+@media(min-width:821px) and (max-height:760px){
+ .hero,section{padding-top:calc(var(--navh) + 8px)!important;padding-bottom:14px!important}
+ h2{font-size:clamp(28px,3vw,38px)!important}
+ #projects .civic-shot img{height:72px}#projects .mock{padding:10px}
+ #projects .feature p,#projects .card p{font-size:12.5px}
+ #work .card p{font-size:13px}#skills .skill{padding:9px 14px!important}
+ #story .step p{font-size:12.5px}
+}
+/* smooth reveal of the next section (visible by default; JS-gated) */
+html.snapfx .hero .wrap,html.snapfx section .wrap.reveal{opacity:.28!important;transform:translateY(36px) scale(.992)!important;transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)!important}
+html.snapfx .hero.snap-in .wrap,html.snapfx section.snap-in .wrap.reveal{opacity:1!important;transform:none!important}
+@media(max-width:820px){
+ html{scroll-snap-type:y proximity}
+ .hero{min-height:100dvh;scroll-snap-align:start;padding-top:calc(var(--navh) + 22px)!important}
+ section{scroll-margin-top:var(--navh)}
+ #about,.bigcta,#contact{scroll-snap-align:start}
+ .hero-photo{width:100%!important;top:62px;height:60%!important;opacity:.30!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)!important;mask-image:linear-gradient(90deg,transparent,#000 30%)!important}
+ .hero-photo img{object-fit:contain!important;object-position:82% bottom!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-snap-type:none;scroll-behavior:auto}
+ html.snapfx .hero .wrap,html.snapfx section .wrap.reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+.obj,.orb{display:none!important}
+ .hero .stats{max-width:780px}.hero .lead{max-width:600px!important}
+
+ .scribble{display:none!important}
+ #projects .feature{padding:15px 18px!important;gap:9px!important}
+ #projects .feature h3{font-size:22px!important;margin:4px 0 6px!important}
+ #projects .feature p{font-size:12.5px;line-height:1.38}
+ #projects .feature .btn{padding:8px 18px!important;font-size:14px}
+ #projects .feature .btns{margin-top:8px}
+ #projects .mock{padding:9px 12px;font-size:12px;line-height:1.5}
+ #projects .civic-shot img{height:62px}
+ #projects .card{padding:12px 14px!important}
+ #projects .card h3{font-size:15.5px;margin:4px 0 6px}
+ #projects .card p{font-size:12px;line-height:1.36}
+ #projects .budget-mock{height:40px;overflow:hidden;margin-top:8px}
+ #projects h2{font-size:36px!important}
+ #projects .budget-mock{display:none} #projects .civic-shot img{height:46px} #projects .mock{line-height:1.35} #projects{padding-bottom:12px!important} #projects .wrap{gap:10px}
+ #projects{padding-top:calc(var(--navh) + 6px)!important}
+/*SNAPSCREEN-END*/
 </style></head><body><div id="scroll-progress" aria-hidden="true"></div><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("fx");setTimeout(function(){if(!document.documentElement.classList.contains("fx-ready"))document.documentElement.classList.remove("fx")},2600)}</script>
 <div id="glow"></div>
 <nav><div class="navin"><a class="logo" href="#">ALI<b>.</b></a><div class="links"><span class="nav-pill" aria-hidden="true"></span><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#story">Story</a><a href="#contact">Contact</a><a class="cta magnetic" href="pdf-to-excel.html" target="_blank" rel="noopener">PDF to Excel ↗</a></div></div></nav>
@@ -1008,4 +1100,20 @@ addEventListener("pointerup",function(){ring.classList.remove("is-down");},{pass
 })();
 </script>
 <!--CURSORFX-END-->
+
+<script>
+/*SNAPSCREEN-JS*/
+(function(){
+ var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var panels=[].slice.call(document.querySelectorAll("header.hero,section"));
+ if(reduced||!("IntersectionObserver" in window)){panels.forEach(function(el){el.classList.add("snap-in")});return;}
+ document.documentElement.classList.add("snapfx");
+ panels[0].classList.add("snap-in");
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle("snap-in",e.intersectionRatio>=.45);
+ });},{threshold:[0,.45,.7]});
+ panels.forEach(function(el){io.observe(el)});
+ setTimeout(function(){panels.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)el.classList.add("snap-in")})},2200);
+})();
+</script>
 </body></html>
